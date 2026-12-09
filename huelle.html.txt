@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Laniakea</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications"]}</script>
+</head><body>
+<div id="boot" style="font:13px/1.5 system-ui,sans-serif;color:GrayText;padding:24px">Agenten-Inbox lädt …</div>
+<script>
+(async()=>{let v="";try{const r=await fetch("release.json",{cache:"no-store"});v=(await r.json()).version||"";}catch(e){}
+const q=v?"?v="+encodeURIComponent(v):"";const c=document.createElement("link");c.rel="stylesheet";c.href="app.css"+q;document.head.append(c);
+const s=document.createElement("script");s.src="app.js"+q;s.onerror=()=>{const b=document.getElementById("boot");if(b)b.textContent="Agenten-Inbox konnte nicht geladen werden (app.js fehlt). Bitte neu laden.";};document.body.append(s);})();
+</script>
+</body></html>

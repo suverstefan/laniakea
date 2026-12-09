@@ -1,0 +1,14 @@
+{
+ "version": "20261209-1637-v1",
+ "kanal": "extern",
+ "ausgabe": "v1",
+ "gebaut": "2026-12-09T16:37:39+0100",
+ "notiz": "Erste Ausgabe für Externe",
+ "dateien": {
+  "huelle.html.txt": "9231822dad2e0465fa8376234dd72cae40afdfaa1cb41de0bed89d6bffa53914",
+  "app.js": "a3a212b72f100b125c00ac4d0754b1fc741c75bb826a05cdbd69fe075b91ef17",
+  "app.css": "811db4c070513ad1b69866ce728efad132f73e4be222f645b894be1fa5b70b31",
+  "bruecke.py.txt": "2a5ada5fa169e8b754f9d2f215b1bdafa8a747c14b4a09bc573ff37be9be90d2",
+  "capabilities.json": "763ecac13b011231814336616980303ec75260509b5b7cc9c36346befbea1b51"
+ }
+}

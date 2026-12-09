@@ -1,0 +1,182 @@
+{
+  "db": {
+    "rules": [
+      {
+        "path": "",
+        "read": "admin",
+        "write": "admin"
+      }
+    ]
+  },
+  "desktop": {},
+  "sample": {
+    "images": true
+  },
+  "user": {},
+  "mcp": {
+    "servers": [
+      {
+        "server": "Gmail",
+        "tools": [
+          "get_thread",
+          "search_threads",
+          "create_draft",
+          "reply",
+          "get_message",
+          "list_drafts",
+          "get_draft",
+          "list_labels"
+        ]
+      },
+      {
+        "server": "Slack",
+        "tools": [
+          "slack_read_thread",
+          "slack_read_channel",
+          "slack_search_public_and_private",
+          "slack_search_users",
+          "slack_send_message",
+          "slack_send_message_draft",
+          "slack_read_canvas",
+          "slack_read_user_profile",
+          "slack_search_channels"
+        ]
+      },
+      {
+        "server": "Atlassian MCP",
+        "tools": [
+          "getJiraIssue",
+          "listJiraIssueComments",
+          "searchJiraIssuesUsingJql",
+          "createJiraIssue",
+          "addOrEditJiraIssueComment",
+          "searchConfluence",
+          "getConfluenceContent"
+        ]
+      },
+      {
+        "server": "HubSpot",
+        "tools": [
+          "get_crm_objects",
+          "manage_crm_objects",
+          "search_crm_objects",
+          "search_owners",
+          "crm_property_history",
+          "search_communications",
+          "get_properties"
+        ]
+      },
+      {
+        "server": "Google Calendar",
+        "tools": [
+          "list_events",
+          "suggest_time",
+          "create_event",
+          "get_event",
+          "search_events",
+          "list_calendars"
+        ]
+      },
+      {
+        "server": "Google Slides",
+        "tools": [
+          "read_presentation",
+          "read_slide_page_thumbnail",
+          "read_slide_page"
+        ]
+      },
+      {
+        "server": "Google Drive",
+        "tools": [
+          "read_file_content",
+          "search_files",
+          "get_file_metadata",
+          "list_recent_files"
+        ]
+      },
+      {
+        "server": "Google Sheets",
+        "tools": [
+          "get_spreadsheet",
+          "get_values"
+        ]
+      },
+      {
+        "server": "host:goldfish",
+        "tools": [
+          "search_memory"
+        ]
+      },
+      {
+        "server": "host:inbox-werkbank",
+        "tools": [
+          "auftrag_starten",
+          "auftrag_status",
+          "auftrag_stoppen",
+          "befehle_liste",
+          "oeffnen",
+          "automationen_lesen",
+          "automation_prompt_speichern",
+          "claude_threads",
+          "claude_thread_lesen",
+          "datei_lesen",
+          "artefakt_quelle",
+          "bild_holen",
+          "autopilot_starten",
+          "lernen_starten",
+          "lokal_status",
+          "lokal_ausfuehren",
+          "auftrag_schritt",
+          "verbrauch",
+          "update_status",
+          "update_holen", "update_pruefen",
+          "kontext_einlesen",
+          "kontext_entfernen",
+          "kontext_suchen",
+          "kontext_status",
+          "kontext_nachembed",
+          "quelle_lesen",
+          "router_vorhersage",
+          "router_label",
+          "router_beispiele",
+          "router_beispiel_setzen",
+          "router_seeds_anlegen",
+          "router_kalibrieren",
+          "router_status",
+          "hub_status",
+          "hub_quellen",
+          "hub_suche",
+          "hub_dokument",
+          "privat_threads",
+          "privat_thread",
+          "privat_agenten",
+          "privat_auftrag_status",
+          "privat_thread_anlegen",
+          "privat_thread_setzen",
+          "privat_auftrag_starten",
+          "json_quelle_suchen",
+          "slack_app_status",
+          "slack_senden",
+          "google_status",
+          "google_verbinden",
+          "google_trennen",
+          "gmail_senden",
+          "weg_merken",
+          "wege_suchen",
+          "fakten_suchen",
+          "mobil_abgleich",
+          "inbox_db_lesen",
+          "inbox_db_schreiben",
+          "inbox_db_import",
+          "inbox_db_umschalten",
+          "bestand_lesen",
+          "faehigkeiten_abgleichen", "werkzeug_schemas_speichern",
+          "haus_befehl",
+          "werkzeuge_waehlen"
+        ]
+      }
+    ]
+  },
+  "dictation": {},
+  "tts": {}
+}
