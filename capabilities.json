@@ -166,6 +166,7 @@
           "wege_suchen",
           "fakten_suchen",
           "mobil_abgleich",
+          "nutzung_melden", "nutzung_lesen", "nutzung_einstellen", "nutzung_senden",
           "inbox_db_lesen",
           "inbox_db_schreiben",
           "inbox_db_import",

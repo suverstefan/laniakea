@@ -1,5 +1,5 @@
-/* Agenten-Inbox 20261210-1257-v1 – gebaut aus src/, nicht von Hand ändern */
-var APP_VERSION="20261210-1257-v1";
+/* Agenten-Inbox 20261210-1410-v1 – gebaut aus src/, nicht von Hand ändern */
+var APP_VERSION="20261210-1410-v1";
 (function(){var b=document.getElementById("boot");if(b)b.remove();document.body.insertAdjacentHTML("afterbegin","<div class=\"app\">\n<aside class=\"gside\" id=\"gside\" aria-label=\"Navigation\">\n  <div class=\"gs-drag\" id=\"gs-drag\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Breite der Seitenleiste ändern\" title=\"Ziehen zum Ändern der Breite · Doppelklick setzt zurück\" tabindex=\"0\"></div>\n  <div class=\"gs-top\"><span class=\"brand\">Laniakea</span><span class=\"spacer\"></span><button class=\"btn quiet listbtn\" id=\"gs-close\" aria-label=\"Seitenleiste schließen\" style=\"padding:3px 8px\">✕</button></div>\n  <div class=\"gs-search\">\n    <div class=\"psearch\" id=\"ps-side\"><span class=\"pchip\" id=\"tperson-chip\" hidden></span><input type=\"search\" id=\"tq\" placeholder=\"Person oder Thema suchen …\" autocomplete=\"off\" aria-label=\"Person oder Thema suchen\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"pd-side\"><div class=\"pdrop\" id=\"pd-side\" role=\"listbox\" hidden></div></div>\n    <div class=\"psearch\" id=\"cq-wrap\" hidden><input type=\"search\" id=\"cq\" placeholder=\"Thread suchen …\" autocomplete=\"off\" aria-label=\"Chat-Thread suchen\"></div>\n  </div>\n  <nav class=\"gs-feat\" aria-label=\"Funktionen\">\n    <button type=\"button\" id=\"gs-new\" title=\"Neuer Thread – Cursor steht direkt im Eingabefeld\"><span class=\"ic\">＋</span><span>Neu</span></button>\n    <button type=\"button\" id=\"nav-dash\" aria-current=\"false\"><span class=\"ic\">▦</span><span>Dashboard</span></button>\n    <button type=\"button\" id=\"nav-meet\" aria-current=\"false\"><span class=\"ic\">◷</span><span>Meetings</span><span class=\"cnt\" id=\"n-meet\">0</span></button>\n    <button type=\"button\" id=\"nav-ap\" aria-current=\"false\"><span class=\"ic\">◎</span><span>Auto-Mode</span><span class=\"cnt\" id=\"n-ap\">0</span></button>\n    <button type=\"button\" id=\"nav-auto\" aria-current=\"false\"><span class=\"ic\">⟳</span><span>Automations</span><span class=\"cnt\" id=\"n-auto\">0</span></button>\n  </nav>\n  <div class=\"gs-switch nav\" role=\"tablist\" aria-label=\"Bereich\">\n    <button id=\"nav-inbox\" aria-current=\"true\">Inbox <span class=\"cnt\" id=\"n-inbox\">0</span></button>\n    <button id=\"nav-claude\" aria-current=\"false\">Chat <span class=\"cnt\" id=\"n-claude\"></span></button>\n  </div>\n  <div class=\"gs-mod\" id=\"chat-mod\" hidden></div>\n  <div class=\"gs-list\" id=\"gs-inbox\">\n    <div class=\"tlh\">\n      <div class=\"r\" hidden><button class=\"btn quiet\" id=\"tl-back\">← Übersicht</button><button class=\"btn quiet\" id=\"tl-new\">+ Neu</button><button class=\"btn quiet\" id=\"tl-close\">✕</button></div>\n      <div class=\"mtabs\" id=\"ttabs\" role=\"tablist\"></div>\n    </div>\n    <div class=\"tlb\" id=\"tl-rows\"></div>\n  </div>\n  <div class=\"gs-list\" id=\"gs-claude\" hidden>\n    <div class=\"tlh\">\n      <div class=\"r gs-h\"><b id=\"cl-titel\">Claude-Threads</b><span class=\"spacer\"></span><button class=\"btn quiet\" id=\"cl-reload\" style=\"padding:2px 8px\" title=\"Liste neu laden\">↻</button></div>\n      <div class=\"mtabs\" id=\"cl-tabs\" role=\"tablist\"></div>\n    </div>\n    <div class=\"tlb\" id=\"cl-rows\"></div>\n  </div>\n  <div class=\"gs-foot\">\n    <div id=\"mod-sw\" class=\"modswrow\"></div>\n    <div id=\"upd-chip\" class=\"upd-chip\" hidden></div>\n    <div class=\"r\"><span id=\"pv-sw\"></span><span class=\"spacer\"></span><button class=\"btn quiet setbtn\" id=\"btn-settings\" aria-label=\"Einstellungen\" title=\"Einstellungen\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg><span>Einstellungen</span><span class=\"setdot\" id=\"set-dot\" hidden></span></button></div>\n  </div>\n</aside>\n<div class=\"wrap\">\n  <header class=\"top mtop\"><button class=\"btn quiet\" id=\"gs-open\" aria-label=\"Seitenleiste öffnen\">☰</button><span class=\"brand\">Laniakea</span><span id=\"pv-sw-m\"></span></header>\n\n  <section id=\"v-inbox\">\n    <div class=\"ibar\">\n      <div class=\"sub\" id=\"subtabs\" role=\"tablist\"></div>\n      <span class=\"spacer\"></span>\n      <button class=\"btn\" id=\"btn-new\" type=\"button\">+ Neuer Thread</button>\n      <div class=\"psearch\" id=\"ps-main\"><span class=\"pchip\" id=\"person-chip\" hidden></span><input type=\"search\" id=\"q\" placeholder=\"Person oder Thema suchen ( / )\" autocomplete=\"off\" aria-label=\"Person oder Thema suchen\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"pd-main\"><div class=\"pdrop\" id=\"pd-main\" role=\"listbox\" hidden></div></div>\n      <select id=\"src\" aria-label=\"Nach Quelle filtern\"><option value=\"\">Alle Quellen</option></select>\n      <select id=\"grp\" aria-label=\"Gruppieren\"><option value=\"prio\">Nach Score</option><option value=\"status\">Nach Status</option></select>\n    </div>\n    <p class=\"note keys\" style=\"margin:8px 2px 0\">Tastatur: <b>j</b>/<b>k</b> wechseln · <b>Enter</b> öffnen · <b>e</b> erledigt · <b>w</b> wartet · <b>r</b> Wiedervorlage · <b>u</b> Update · <b>/</b> suchen</p>\n    <div class=\"list\" id=\"list\" style=\"margin-top:12px\"><div class=\"empty\">Threads werden geladen …</div></div>\n  </section>\n\n  <section id=\"v-meet\" hidden></section>\n  <section id=\"v-privat\" hidden></section>\n  <section id=\"v-set\" hidden><div class=\"setwrap\"><nav class=\"setnav\" id=\"set-nav\" aria-label=\"Einstellungen\"></nav><div class=\"setbody\" id=\"set-body\"></div></div></section>\n  <section id=\"v-auto\" hidden></section>\n  <section id=\"v-ap\" hidden></section>\n  <section id=\"v-dash\" hidden></section>\n  <section id=\"v-claude\" hidden>\n    <div class=\"cview\" id=\"cview\">\n      <section class=\"pane l\" aria-label=\"Claude-Verlauf\">\n        <div class=\"ph\" id=\"c-head\"></div>\n        <div class=\"pb\" id=\"c-body\"></div>\n        <form class=\"cbox\" id=\"c-form\">\n          <textarea id=\"c-in\" rows=\"2\" placeholder=\"Antwort an Claude in diesem Thread …\" aria-label=\"Nachricht an Claude\"></textarea>\n          <div class=\"cb\"><span class=\"note\" id=\"c-st\" style=\"font-size:var(--fs-md)\"></span><span class=\"spacer\"></span><button type=\"button\" class=\"btn quiet\" id=\"c-stop\" hidden>Stopp</button><button type=\"submit\" class=\"roundsend\" id=\"c-send\" aria-label=\"An Claude senden\">↑</button></div>\n        </form>\n      </section>\n      <section class=\"pane r cres\" aria-label=\"Ergebnisse und Vorschau\">\n        <div class=\"ph\" id=\"cr-head\"></div>\n        <div class=\"pb\" id=\"cr-body\"></div>\n      </section>\n    </div>\n  </section>\n\n  <section id=\"v-thread\" hidden>\n    <div class=\"tview\" id=\"tview\">\n      <div class=\"tmainc\">\n        <div class=\"tnav\" id=\"t-nav\"></div>\n        <div class=\"thead\" id=\"t-head\"></div>\n        <div class=\"ptog\" role=\"tablist\"><button id=\"tog-l\" aria-current=\"true\">Claude</button><button id=\"tog-r\" aria-current=\"false\">Nachrichten</button></div>\n        <div class=\"panes show-l\" id=\"panes\">\n          <section class=\"pane l\" aria-label=\"Claude-Thread\">\n            <div class=\"ph\" id=\"l-head\"></div>\n            <div class=\"pb\" id=\"l-body\"></div>\n            <form class=\"cbox\" id=\"composer\">\n              <div class=\"cmdlist\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Befehle\" hidden></div>\n              <div class=\"imgs\" id=\"chat-imgs\"></div>\n              <textarea id=\"chat-in\" rows=\"2\" placeholder=\"Claude antworten … Bilder einfügen mit ⌘V ( c )\" aria-label=\"Nachricht an Claude\"></textarea>\n              <div class=\"cb\">\n                <button type=\"button\" class=\"clip\" id=\"chat-clip\" title=\"Bild anhängen\" aria-label=\"Bild anhängen\">📎</button>\n                <input type=\"file\" id=\"chat-file\" accept=\"image/png,image/jpeg,image/webp,image/gif\" multiple hidden>\n                <select id=\"chat-mode\" aria-label=\"Wer bearbeitet den Auftrag\"><option value=\"auto\">Auto · lokal zuerst</option><option value=\"code\">Claude Code · alle Werkzeuge</option><option value=\"tief\">Inbox-Claude · gründlich</option><option value=\"schnell\">Inbox-Claude · schnell</option></select>\n                <button type=\"button\" class=\"btn quiet\" id=\"chat-cc\" title=\"Auftrag mit Thread-Kontext für die Claude-Session kopieren\" style=\"font-size:var(--fs-md);padding:3px 8px\">In Claude Code fragen</button>\n                <span class=\"note\" id=\"chat-st\"></span>\n                <span class=\"spacer\"></span>\n                <button type=\"button\" class=\"btn quiet\" id=\"chat-stop\" hidden>Stopp</button>\n                <button type=\"submit\" class=\"roundsend\" id=\"chat-send\" aria-label=\"An Claude senden\">↑</button>\n              </div>\n            </form>\n          </section>\n          <section class=\"pane r\" aria-label=\"Nachrichtenverlauf\">\n            <div class=\"ph\" id=\"r-head\"></div>\n            <div class=\"pb\" id=\"r-body\"></div>\n            <div id=\"r-comp\"></div>\n          </section>\n        </div>\n      </div>\n    </div>\n  </section>\n</div>\n</div>\n<aside class=\"vdrawer\" id=\"vdrawer\" aria-label=\"Vorschau\" hidden><div class=\"vbox\" id=\"vd-box\"></div></aside>\n<div class=\"menu\" id=\"menu\" role=\"menu\" hidden></div>\n<div class=\"toast\" id=\"toast\" role=\"status\" hidden></div>");})();
 var AUSGABE="v1";
 /* ---------------- Lokaler Host: Laniakea ohne Claude-Artefakt ----------------
@@ -498,6 +498,7 @@ function route(){
     else if(hs==="claude"||hs.startsWith("claude-")){ S.view="claude"; if(hs.length>7) S.cl.sel=hs.slice(7); }
     else if(hs.startsWith("automation-")){ S.view="automations"; S.autoOpen=hs.slice(11); S.autoScroll=true; }
     else S.view = hs==="automations"?"automations":hs==="meetings"?"meetings":hs==="autopilot"?"autopilot":hs==="inbox"?"inbox":"dashboard"; }
+  nzAnsicht();   /* NZ-02 */
   $("v-inbox").hidden=S.view!=="inbox"; $("v-auto").hidden=S.view!=="automations"; $("v-ap").hidden=S.view!=="autopilot"; $("v-dash").hidden=S.view!=="dashboard"; $("v-meet").hidden=S.view!=="meetings"; $("v-set").hidden=S.view!=="settings"; $("btn-settings").setAttribute("aria-current",String(S.view==="settings")); $("v-thread").hidden=S.view!=="thread"; $("v-claude").hidden=S.view!=="claude"; document.body.classList.toggle("claude",S.view==="claude"); if(S.view!=="thread") closeDrawer();
   document.body.classList.toggle("thread",S.view==="thread"); if(S.view==="inbox") $("q").value=S.q;
   const mctx=S.view==="meetings"||(S.view==="thread"&&String(S.tid||"").startsWith("meeting-"));
@@ -721,6 +722,7 @@ function weiterNach(t){ if(S.view!=="thread"||S.tid!==t.id||isMeet(t)) return nu
 function geheWeiter(w){ if(!w) return; if(w.id) go("thread-"+w.id); else go("inbox"); }
 function act(t,kind,val){
   if(!t||S.ro) return; const now=new Date().toISOString();
+  nz("status_gesetzt",{status:kind,...(kind==="erledigt"?{stufe:stufeFeld(t).stufe}:{})});   /* NZ-02 */
   const w=["erledigt","wartet","wv"].includes(kind)?weiterNach(t):null;
   if(kind==="erledigt"){ moveSel(t.id); patch(t,{status:"erledigt",erledigt_am:now,erledigt_vorschlag:"",...stufeFeld(t,{stufe_vorschlag:!!t.erledigt_vorschlag||t.stufe_vorschlag})},"als erledigt markiert","manuell").then(ok=>{ if(ok){ toast("Erledigt: "+cut(t.titel,60)); hsSync(t,"gelöst"); geheWeiter(w); } }); }
   else if(kind==="wartet"){ moveSel(t.id); patch(t,{status:"wartet"},"auf Wartet gesetzt","manuell").then(ok=>{ if(ok){ toast("Wartet: "+cut(t.titel,60)); geheWeiter(w); } }); }
@@ -1026,6 +1028,7 @@ function antwortText(text){
 function neuLeerWeg(){ const alt=S.tid&&byId(S.tid); if(alt?.neu_leer&&!S.chat.length&&!S.cb[S.tid]&&!$("chat-in").value.trim()&&db&&!S.ro) { try{ db.doc("threads/"+alt.id).delete().catch(()=>{}); }catch(e){} } }
 function openThread(id){
   if(S.tid===id) return;
+  nzThread(byId(id));   /* NZ-02 */
   neuLeerWeg();
   if(S.chatUnsub){S.chatUnsub(); S.chatUnsub=null;}
   if(S.trUnsub){S.trUnsub(); S.trUnsub=null;}
@@ -1335,6 +1338,7 @@ function renderLeft(){
       ui.stack("tight",t.uebergabe.getan&&ui.note("Getan: "+t.uebergabe.getan),t.uebergabe.offen&&ui.note("Offen: "+t.uebergabe.offen),t.uebergabe.probleme&&ui.note("Probleme: "+t.uebergabe.probleme))),
     t.entwurf&&h("div",{class:"md"},h("div",{class:"antwort",text:t.entwurf})),
     t.entwurf&&!S.ro&&h("div",{class:"cl-acts"},h("button",{class:"btn act-btn",onclick:e=>takeOver(t.entwurf,t.entwurf_ziel?{ziel:t.entwurf_ziel,an:t.entwurf_an||""}:null,t.naechster_schritt||"",e.currentTarget),text:"↪ Antwort übernehmen"+(t.entwurf_ziel?" ("+zielLabel({ziel:t.entwurf_ziel,an:t.entwurf_an})+")":"")}),copyBtn(()=>t.entwurf))));
+  { const ak=autKasten(t); if(ak) out.push(ak); }   /* AUT-07 */
   const tr=(S.tr?.nachrichten||[]);
   if(tr.length){
     if(S.tr.gesamt&&S.tr.gesamt>tr.length) out.push(h("div",{class:"divider",text:"ältere Teile der Session nur in der Claude-App"}));
@@ -1965,7 +1969,7 @@ function renderJiraComposer(t,key,x,s){
   const send=async()=>{ const txt=edToMd(r.html||""); if(!txt){ toast("Bitte erst einen Kommentar schreiben.",true); return; }
     r.busy=true; S.compKey=null; renderRight();
     try{ await act1("Atlassian MCP","addOrEditJiraIssueComment",{cloudId:S.regeln?.jira_cloud_id,issueIdOrKey:String(x.ext_id),commentBody:txt});
-      apUrteil(r,txt,"jira"); lernEntwurf(r,txt,"jira","send",t); delete S.reply[key]; toast("Kommentar in "+x.ext_id+" gespeichert."); patch(byId(t.id)||t,{},"Jira-Kommentar in "+x.ext_id,"aus der Inbox","ich"); setTimeout(()=>loadTimeline(byId(t.id)||t,true),800); }
+      apUrteil(r,txt,"jira"); nzGesendet(r,txt,"jira","send"); lernEntwurf(r,txt,"jira","send",t); delete S.reply[key]; toast("Kommentar in "+x.ext_id+" gespeichert."); patch(byId(t.id)||t,{},"Jira-Kommentar in "+x.ext_id,"aus der Inbox","ich"); setTimeout(()=>loadTimeline(byId(t.id)||t,true),800); }
     catch(e){ r.busy=false; toast("Kommentar nicht gespeichert: "+(e?.message?cut(String(e.message),160):mcpText(e,"jira")),true); }
     S.compKey=null; renderRight(); };
   const row=r.pending
@@ -2197,7 +2201,7 @@ const slackModus=()=>{ const m=S.regeln?.slack_senden||"entwurf"; return ["app",
 const slackEntwurfModus=()=>slackModus()==="entwurf";
 const SL_APP_FEHLER={not_in_channel:"Du bist nicht Mitglied dieses Kanals.",channel_not_found:"Kanal nicht gefunden (oder die Slack-App sieht ihn nicht).",missing_scope:"Der Slack-App fehlt die Berechtigung chat:write.",
   invalid_auth:"Der Slack-Token ist ungültig – bitte neu im Schlüsselbund hinterlegen.",token_revoked:"Der Slack-Token wurde widerrufen.",is_archived:"Der Kanal ist archiviert.",msg_too_long:"Die Nachricht ist zu lang.",
-  restricted_action:"Slack erlaubt das Posten in diesem Kanal nicht.",ratelimited:"Slack bremst gerade – kurz warten.",kanal:"Ungültige Kanal-ID.",thread:"Ungültiger Thread.",leer:"Die Nachricht ist leer."};
+  restricted_action:"Slack erlaubt das Posten in diesem Kanal nicht.",ratelimited:"Slack bremst gerade – kurz warten.",kanal:"Ungültige Kanal-ID.",dm_scope:"Der Slack-App fehlt die Berechtigung im:write für Direktnachrichten.",user_not_found:"Person in Slack nicht gefunden.",thread:"Ungültiger Thread.",leer:"Die Nachricht ist leer."};
 async function slackRaus(sl){
   const m=slackModus();
   if(m==="app"){
@@ -2206,7 +2210,7 @@ async function slackRaus(sl){
     else try{ r=await ccCall("slack_senden",sl); }
     catch(e){ if(CC_CONN.includes(e?.code)) r={ok:false,fehler:"bruecke"}; else throw {code:"upstream_error"}; }
     if(r?.ok) return {weg:"app"};
-    if(["token","bruecke"].includes(r?.fehler)){ await act1("Slack","slack_send_message",sl); return {weg:"ersatz",grund:r.fehler}; }
+    if(["token","bruecke","dm_scope"].includes(r?.fehler)||(r?.fehler==="kanal"&&/^[UW]/.test(sl.channel_id||""))){ await act1("Slack","slack_send_message",sl); return {weg:"ersatz",grund:r.fehler}; }   /* ENT-23: DM ohne im:write → Konnektor */
     if(r?.fehler==="unklar") throw {code:"upstream_error"};
     throw {code:"tool_error",message:SL_APP_FEHLER[r?.fehler]||("Slack-App: "+(r?.fehler||"unbekannter Fehler"))};
   }
@@ -2324,7 +2328,7 @@ async function sendReply(t,key,x,s,mode){
     const what=slEntwurf?"Slack-Antwort als Entwurf in Slack abgelegt":(x.typ==="gmail"?"Mail":"Slack")+(mode==="send"?"-Antwort gesendet":"-Entwurf angelegt");
     let hsR=null;   /* ENT-15: nur wenn wirklich gesendet (nicht Entwurf/Freigabe) */
     if(mode==="send"&&!slEntwurf&&!gmFreigabe) hsR=await hsProtokoll(t,x.typ==="gmail"?{kanal:"gmail",an:split(r.to),cc:split(r.cc),betreff:/^re:/i.test(s.label)?s.label:"Re: "+s.label,text:body,html:r.html}:{kanal:"slack",text:body});
-    apUrteil(r,body,mode); if(mode==="send") lernEntwurf(r,body,x.typ,mode,t);
+    apUrteil(r,body,mode); nzGesendet(r,body,x.typ,slEntwurf?"draft":mode); if(mode==="send") lernEntwurf(r,body,x.typ,mode,t);
     for(const f of r.files) URL.revokeObjectURL(f.url);
     delete S.reply[key]; try{localStorage.removeItem(draftKey(key));}catch(e){}
     toast(gmGoogle?what+" (über deinen Google-Login).":gmFreigabe?"Direkt senden lässt dein Google-Konto nur mit Freigabe zu. Die Antwort liegt als Entwurf im Thread und ist in Gmail geöffnet – dort auf Senden klicken.":slEntwurf?"Liegt als Entwurf in Slack – dort mit Enter senden (ohne „Gesendet mit @Claude“).":what+"."+(slErsatz?SL_ERSATZ:"")+hsHinweis(hsR),slErsatz||(hsR&&!hsR.ok));
@@ -3272,6 +3276,7 @@ $("chat-in").addEventListener("blur",()=>setTimeout(()=>{ $("cmd-list").hidden=t
 async function sendChat(ov){
   const t=cur(), ta=$("chat-in"), text0=ta.value.trim(), zw=((text0.match(/^\/(opus|lokal)\b/i)||[])[1]||"").toLowerCase(), text=zw?text0.replace(/^\/(opus|lokal)\b\s*/i,""):text0, imgs=(S.chatImgs||[]).map(i=>i.blob);
   if(!t||(!text&&!imgs.length)||S.cb[t.id]||S.ro) return;
+  nz("chat_frage");   /* NZ-02 */
   const istBefehl=/^\//.test(text); let modus0=ov?.ziel||$("chat-mode").value;
   if(t.privat&&(istBefehl||modus0==="code")){ $("chat-st").textContent="Privat-Thread: nur lokal – Claude Code und Befehle sind hier gesperrt."; return; }
   if(istBefehl){ if(!S.ccAvail){ $("chat-st").textContent="Befehle und Skills laufen nur über Claude Code – gerade nicht verbunden."; return; } modus0="code"; }
@@ -3977,6 +3982,7 @@ async function apStart(t,warum){
   if(!S.ccAvail){ toast("Claude Code ist nicht verbunden – Auto-Mode läuft über die lokale Brücke.",true); return; }
   if(aplAn()){ await apSet(t,{status:"geplant",geplant_am:new Date().toISOString(),lokal_zuerst:true,lokal_laeuft:""},"Auto-Mode gestartet (lokal zuerst)"+(warum?" ("+warum+")":"")); toast("Auto-Mode rechnet „"+cut(t.titel,50)+"“ erst lokal."); clearTimeout(S.apl.t); S.apl.t=setTimeout(aplLauf,800); return; }
   await apSet(t,{status:"geplant",geplant_am:new Date().toISOString()},"Auto-Mode gestartet"+(warum?" ("+warum+")":""));
+  nz("automode");
   try{ await ccCall("autopilot_starten",{thread_ids:[t.id],erzwingen:true}); toast("Auto-Mode arbeitet an „"+cut(t.titel,50)+"“ – das dauert ein paar Minuten."); }
   catch(e){ toast(mcpText(e,CC),true); }
 }
@@ -4715,6 +4721,58 @@ function renderDash(){
 setInterval(()=>{ if(S.view==="dashboard"&&!document.hidden) dshLaden(); },120e3);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&S.view==="dashboard") dshLaden(); });
 
+/* ---------------- Nutzung zählen (E-55, NZ-01..03) ----------------
+   Zählt, welche V1-Funktionen genutzt werden: nur Ereignisname + feste Merkmale, nie Inhalte, Namen oder Texte.
+   Puffer in der Seite → alle 30 s per Brücke (nutzung_melden) in die lokale inbox.db. Die Brücke filtert noch einmal
+   gegen ihren Katalog und sendet nur, wenn ein eigener Aptabase-Server eingetragen ist. Privat zählt nie. */
+const NZ={puf:[],letzteAnsicht:"",fehler:0};
+function nz(name,props){
+  if(PRIVAT||typeof ccBg!=="function") return;
+  try{ NZ.puf.push({name,props:props||{},zeit:Date.now()}); if(NZ.puf.length>200) NZ.puf.splice(0,NZ.puf.length-200); }catch(e){}
+}
+function nzFlush(){
+  if(!NZ.puf.length||PRIVAT) return;
+  const evs=NZ.puf.splice(0);
+  ccBg("nutzung_melden",{ereignisse:evs}).catch(()=>{ /* Brücke fehlt (Vorschau/alter Stand): verwerfen statt stauen */ });
+}
+setInterval(nzFlush,30000);
+addEventListener("pagehide",nzFlush);
+addEventListener("error",()=>{ if(NZ.fehler++<20) nz("fehler",{art:"js"}); });
+function nzAnsicht(){ const a=S.view||""; if(a&&a!==NZ.letzteAnsicht){ NZ.letzteAnsicht=a; nz("ansicht",{ansicht:a}); } }
+function nzThread(t){
+  if(!t) return; const typ=isMeet(t)?"meeting":((t.quellen||[])[0]?.typ||"");
+  nz("thread_geoeffnet",{art:{gmail:"mail",slack:"slack",jira:"jira",hubspot:"hubspot"}[typ]||(typ==="meeting"?"meeting":t.art==="aufgabe"?"aufgabe":"sonst")});
+}
+/* Nordstern-Kern: Wurde eine vorbereitete Aktion unverändert, leicht oder stark geändert gesendet? */
+function nzGesendet(r,gesendet,kanal,modus){
+  const c=r?.claude?.text; nz("aktion_gesendet",{kanal,modus,vorbereitet:!!c,urteil:c?apUrteilVon(apRatio(c,gesendet)):"eigen"});
+}
+/* Einstellungen › Daten & Speicher: was gezählt wird, was gesendet würde, eigener Aptabase-Server (NZ-03) */
+function nzPanel(){
+  const box=h("div",{class:"setsec"},setRow("Nutzungszählung","Lädt …",null));
+  const neu=()=>{ const n=nzPanel(); box.replaceWith(n); };
+  (async()=>{
+    let r; try{ r=await ccBg("nutzung_lesen",{tage:30}); }catch(e){ fill(box,setRow("Nutzungszählung","Braucht die lokale Brücke.",null)); return; }
+    const e=r.einstellungen||{}, v=r.versand||{};
+    const setz=async d=>{ try{ const x=await ccBg("nutzung_einstellen",d); if(x?.ok===false) toast(x.fehler||"Nicht gespeichert",true); else toast("Gespeichert."); }catch(err){ toast(mcpText(err,CC),true); } neu(); };
+    const host=h("input",{type:"url",placeholder:"https://… (eigener Aptabase-Server)",value:e.host||"","aria-label":"Server-Adresse"});
+    const key=h("input",{type:"password",placeholder:e.app_key_gesetzt?"gesetzt – zum Ändern neu eintragen":"App-Key A-SH-…","aria-label":"App-Key"});
+    const serv=()=>({host:host.value,...(key.value?{app_key:key.value}:{})});
+    const zeilen=(r.je_ereignis||[]).slice(0,15).map(x=>{ let p={}; try{ p=JSON.parse(x.props||"{}"); }catch(err){}
+      const m=Object.entries(p).map(([k,w])=>k+": "+w).join(" · ");
+      return setRow((r.katalog?.[x.name]?.bedeutung||x.name),m||null,h("span",{class:"ui-mono",text:String(x.n)})); });
+    fill(box,
+      setRow("Nutzung zählen","Nur Ereignisname und feste Merkmale (z. B. „Aktion gesendet · Slack · leicht geändert“), nie Inhalte, Namen oder Texte. Liegt auf diesem Mac.",
+        ui.seg([["an","An"],["aus","Aus"]],e.zaehlen?"an":"aus",w=>setz({zaehlen:w==="an"}),"Nutzung zählen")),
+      setRow("An eigenen Server senden","Nur an ein selbst betriebenes Aptabase (Open Source). Keine Cloud. "+(e.do_not_track?"DO_NOT_TRACK ist gesetzt: es wird nichts gesendet.":"Offen: "+(r.offen||0)+(v.am?" · zuletzt "+new Date(v.am*1000).toLocaleString("de-DE")+(v.fehler?" (Fehler: "+v.fehler+")":""):"")),
+        ui.seg([["an","An"],["aus","Aus"]],e.senden?"an":"aus",w=>setz({senden:w==="an",...serv()}),"Senden")),
+      setRow("Eigener Server","Adresse und App-Key aus deinem Aptabase.",ui.stack("tight",host,key,ui.btn("Speichern","",{onclick:()=>setz(serv())}))),
+      ...(zeilen.length?zeilen:[setRow("Letzte 30 Tage","Noch nichts gezählt.",null)]),
+      r.beispiel_gesendet?ui.details("So sieht ein gesendetes Ereignis aus",false,ui.pre(JSON.stringify(r.beispiel_gesendet,null,1))):null);
+  })();
+  return box;
+}
+
 /* ----- Router: Dashboard „Routing: Anteil lokal“ und Arbeitsteilung mit dem Inbox-Lauf (Auto-Kette) ----- */
 /* ---- Router-Details (Einstellungen → Modelle): Ketten-Schritte, Gate, Richter, Labels. Datenbank liefert höchstens 1.000 je Abfrage. ---- */
 S.rt.dash={laeufe:null,t:0,laedt:false,fehler:""};
@@ -5113,7 +5171,7 @@ function renderAutos(){
   autoImport(false);
   const box=$("v-auto");
   if(box.querySelector(".autoedit")?.contains(document.activeElement)) return;
-  if(!S.autos.length){ fill(box,h("div",{class:"empty",text:"Noch keine Automations eingetragen. Der nächste Inbox-Lauf liest deine geplanten Aufgaben und listet sie hier."})); return; }
+  if(!S.autos.length){ fill(box,h("div",{class:"empty",text:"Noch keine Automations eingetragen. Der nächste Inbox-Lauf liest deine geplanten Aufgaben und listet sie hier."}),autWolkeListe()); return; }
   const flt=S.autoFilter||"aktiv", alle=[...S.autos].sort((a,b)=>(b.aktiv?1:0)-(a.aktiv?1:0)||String(a.naechster_lauf||"9").localeCompare(String(b.naechster_lauf||"9")));
   const nAn=alle.filter(a=>autoSoll(a).an).length, list=flt==="alle"?alle:alle.filter(a=>autoSoll(a).an===(flt==="aktiv"));
   const filter=h("div",{class:"seg",role:"group","aria-label":"Automations filtern"},[["aktiv","Aktiv",nAn],["pausiert","Pausiert",alle.length-nAn],["alle","Alle",alle.length]].map(([k,l,n])=>
@@ -5124,7 +5182,8 @@ function renderAutos(){
     rows.push(h("tr",{class:"a"+(a.aktiv?"":" off"),tabindex:"0","aria-expanded":String(open),onclick:toggle,onkeydown:e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();} }},
       h("td",{class:"a-sw"},autoSchalter(a)),
       h("td",null,autoSoll(a).wartet?h("span",{class:"st run",text:"wartet"}):a.aktiv?pill(a.letzter_status):h("span",{class:"st run",text:"pausiert"})),
-      h("td",null,h("div",{style:"font-weight:var(--fw-semibold)",text:(open?"▾ ":"▸ ")+(a.titel||a.id)}),a.beschreibung&&h("div",{class:"subt",text:a.beschreibung})),
+      h("td",null,h("div",{style:"font-weight:var(--fw-semibold)",text:(open?"▾ ":"▸ ")+(a.titel||a.id)}),a.beschreibung&&h("div",{class:"subt",text:a.beschreibung}),
+        (x=>x?h("div",{class:"subt",text:"Geändert aus „"+cut(x.t.titel||"",50)+"“ · "+autGesamt(x.e).text}):null)(autAlle().find(x=>x.e.id===a.id))),   /* AUT-08 */
       h("td",{class:"mono",text:a.zeitplan||""})));
     if(open){ const rs=S.runs.filter(r=>r.task_id===a.id);
       rows.push(h("tr",{class:"x","data-auto":a.id},h("td",{colspan:"4"},autoEdit(a),rs.length?runFeed(rs,false):h("div",{class:"note",style:"padding:10px 12px",text:"Für diese Automation ist noch kein Lauf eingetragen."})))); }
@@ -5136,7 +5195,7 @@ function renderAutos(){
       h("thead",null,h("tr",null,["An","Status","Automation","Zeitplan"].map(x=>h("th",{text:x})))),h("tbody",null,rows))):h("div",{class:"empty",text:flt==="pausiert"?"Keine pausierten Automations.":"Keine aktiven Automations."}),
       h("div",{class:"auto-fuss"},h("span",{class:"note",text:"Alle geplanten Aufgaben der Claude-App. Schalter: an/aus, wird beim nächsten Abgleich übernommen. Klick auf eine Zeile: Läufe, Zeitplan und Prompt. Fehlgeschlagene Läufe landen als Thread in der Inbox."}),
         S.ccAvail&&h("button",{class:"btn quiet",onclick:()=>autoImport(true),text:"⟳ Mit Claude-App abgleichen"}))),
-    h("div",{class:"auto-re"},feed())));
+    h("div",{class:"auto-re"},feed())),autWolkeListe());   /* AUT-08 */
 }
 
 
@@ -5186,6 +5245,47 @@ function aktionBlock(lang,body){
   return h("div",{class:"antwort aktion"},h("div",{class:"note",style:"font-size:var(--fs-sm);margin-bottom:6px",text:"→ Vorschlag zum Umsetzen"}),h("b",{text:titel}),body?h("div",{style:"margin-top:4px",text:body}):null,
     (!S.ro&&S.view==="thread")?h("div",{class:"ab-acts"},h("button",{type:"button",class:"btn act-btn",onclick:()=>{ const t=cur(); if(t) mAsk(t,"Setze diesen Vorschlag jetzt um ("+ICH+" hat bestätigt): "+titel+(body?"\n\n"+body:""),{ziel:"code",grund:"Umsetzen"}); },text:"▶ Umsetzen"})):null);
 }
+/* ---------------- Automation am Thread + Prüfung in drei Stufen (AUT-05..08) ----------------
+   t.automationen = [{id, art cloud|lokal, name, aenderung[], am, naechster_lauf, pruefung:{prompt, probelauf, nachkontrolle}}].
+   Die Brücke treibt die Stufen (automation_pruefung_abgleich); hier nur anzeigen und „Neu prüfen“. */
+const AUT_STUFEN=[["prompt","Prompt geprüft"],["probelauf","Probelauf (nur lesend)"],["nachkontrolle","Nachkontrolle nach dem nächsten echten Lauf"]];
+function autGesamt(e){
+  const p=e.pruefung||{}, st=k=>p[k]?.status||"offen";
+  if(AUT_STUFEN.some(([k])=>st(k)==="fehler")) return {text:"Abweichung",ton:"err"};
+  if(st("nachkontrolle")==="ok") return {text:"korrekt umgesetzt",ton:"ok"};
+  if(AUT_STUFEN.some(([k])=>/^(starten|laeuft)$/.test(st(k)))) return {text:"wird geprüft …",ton:"accent"};
+  if(st("probelauf")==="ok") return {text:"Probelauf ok · Nachkontrolle "+(p.nachkontrolle?.faellig?dtime(p.nachkontrolle.faellig):"nach dem nächsten Lauf"),ton:"ok"};
+  return {text:"Prüfung offen",ton:""};
+}
+function autAlle(){ const out=[]; for(const t of S.threads||[]) for(const e of t.automationen||[]) if(e&&e.id) out.push({t,e}); return out; }
+function autNeuPruefen(t,e){
+  const liste=(byId(t.id)?.automationen||t.automationen||[]).map(x=>x.id===e.id?{...x,am:new Date().toISOString(),pruefung:{prompt:{status:"starten"},probelauf:{status:"offen"},nachkontrolle:{status:"offen"}}}:x);
+  patch(byId(t.id)||t,{automationen:liste},"Prüfung von „"+e.name+"“ neu gestartet","manuell").then(ok=>{ if(ok) toast("Prüfung startet in der nächsten Minute."); });
+}
+function autKasten(t){
+  const aus=(t.automationen||[]).filter(e=>e&&e.id); if(!aus.length) return null;
+  return h("section",{class:"aut-kasten"},ui.panel({},...aus.map(e=>{
+    const g=autGesamt(e), p=e.pruefung||{}, lokal=e.art!=="cloud"&&(S.autos||[]).some(a=>a.id===e.id);
+    const zeile=([k,l])=>{ const s=p[k]||{}, st=s.status||"offen";
+      const extra=st==="wartet"&&s.faellig?" – fällig "+dtime(s.faellig):st==="laeuft"||st==="starten"?" – läuft …":"";
+      return ui.stack("tight",ui.checkItem(l+extra,st==="ok"?"erledigt":/^(starten|laeuft)$/.test(st)?"aktiv":"offen"),
+        s.befund?(st==="fehler"?h("span",{class:"ui-err",text:s.befund}):ui.note(s.befund)):null); };
+    return ui.stack("tight",
+      ui.cluster("tight",h("b",{text:"Automation angepasst: "+e.name}),ui.badge(e.art==="cloud"?"Cloud-Routine":"Geplante Aufgabe"),ui.badge(g.text,g.ton)),
+      (e.aenderung||[]).length?ui.note("Änderung: "+e.aenderung.join(" · ")):null,
+      ...AUT_STUFEN.map(zeile),
+      e.fehler?h("span",{class:"ui-err",text:e.fehler}):null,
+      ui.cluster("tight",
+        ui.btn(lokal?"Automation ›":"Alle Automationen ›","quiet",{onclick:()=>go(lokal?"automation-"+e.id:"automations")}),
+        !S.ro?ui.btn("Neu prüfen","quiet",{title:"Alle drei Stufen noch einmal laufen lassen",onclick:()=>autNeuPruefen(t,e)}):null)); })));
+}
+/* Automations-Ansicht: Cloud-Routinen kennt nur der Thread, der sie geändert hat → eigene Liste darunter */
+function autWolkeListe(){
+  const alle=autAlle().filter(x=>x.e.art==="cloud"); if(!alle.length) return null;
+  return ui.stack("tight",h("h3",{text:"Cloud-Routinen (aus Threads geändert)"}),ui.list(...alle.map(({t,e})=>{ const g=autGesamt(e);
+    return ui.row({titel:e.name,zusatz:g.text+" · geändert "+dshort(e.am)+" aus „"+cut(t.titel||"",60)+"“",ende:"Thread ›",onclick:()=>go("thread-"+t.id)}); })));
+}
+
 /* ---------------- Meetings ---------------- */
 const WD=["So","Mo","Di","Mi","Do","Fr","Sa"];
 function mStart(t){ return new Date(t.ganztag&&/^\d{4}-\d\d-\d\d$/.test(t.start||"")?t.start+"T00:00:00":t.start); }
@@ -5308,6 +5408,8 @@ const AP_STATUS={offen:["",""],starten:["startet gleich …","accent"],laeuft:["
 const apJetzt=()=>new Date().toISOString();
 function apUpdate(t,daten){ return write(t.id,()=>db.doc("threads/"+t.id).update(daten)).catch(e=>toast(dbText(e),true)); }
 function apZeile(o){
+  const nzw=(f,a)=>f&&((...x)=>{ nz("action_item",{aktion:a}); return f(...x); });   /* NZ-02 */
+  o={...o,onPlay:nzw(o.onPlay,"starten"),onDel:nzw(o.onDel,"loeschen"),onCheck:nzw(o.onCheck,"abhaken")};
   const fertig=o.status==="erledigt"||o.status==="uebertragen";
   const [lbl,ton]=AP_STATUS[o.status]||["",""];
   let scharf=null;
@@ -5317,7 +5419,7 @@ function apZeile(o){
   return h("div",{class:"ap-zeile"},
     h("button",{type:"button",class:"ap-check",title:o.onCheck?(fertig?"Wieder öffnen":"Als erledigt abhaken"):"",disabled:S.ro||!o.onCheck,onclick:o.onCheck||null},ui.check(fertig?"erledigt":/^(starten|laeuft)$/.test(o.status)?"aktiv":"offen")),
     h("div",{class:"ap-t"},
-      h("span",{class:"ap-text"+(fertig?" fertig":""),text:o.text}),
+      h("span",{class:"ap-text"+(fertig?" fertig":"")+(o.onCheck&&!S.ro?" klickbar":""),text:o.text,title:o.onCheck&&!S.ro?(fertig?"Wieder öffnen":"Als erledigt abhaken"):null,onclick:o.onCheck&&!S.ro?o.onCheck:null}),   /* INB-31: ganze Zeile hakt ab */
       h("div",{class:"ap-meta"},o.wer&&o.wer!=="ich"?ui.badge(o.wer):null,lbl?ui.badge(lbl,ton):null,o.meta?ui.note(o.meta):null),
       o.notiz?ui.note(o.notiz):null,
       o.fehler?h("span",{class:"ui-err",text:o.fehler}):null,
@@ -5343,8 +5445,12 @@ function mAktionsPanel(t){
     teile.push(ui.head("Aus dem Meeting",aps.filter(p=>/^(erledigt|uebertragen)$/.test(p.status)).length+" von "+aps.length+" erledigt"),...aps.map(p=>{
       const auf=p.aufgabe_id?byId(p.aufgabe_id):null;
       return apZeile({text:p.text,wer:p.wer,status:p.status||"offen",notiz:p.notiz,fehler:p.fehler,aktionen:p.aktion?agAktionen(p.aktion):[],
-        meta:p.status==="uebertragen"?"→ im "+(p.ziel_label||"nächsten Termin"):[auf?"in deiner Inbox":"",p.faellig?"bis "+dshort(p.faellig):""].filter(Boolean).join(" · "),
-        onCheck:p.status==="uebertragen"?null:()=>setze(p.id,{status:p.status==="erledigt"?"offen":"erledigt"}),
+        meta:p.status==="uebertragen"?"→ im "+(p.ziel_label||"nächsten Termin"):[auf?"in deiner Inbox":"",p.faellig?"bis "+dshort(p.faellig):"",...(auf?.automationen||[]).map(e=>"Automation „"+e.name+"“: "+autGesamt(e).text)].filter(Boolean).join(" · "),   /* AUT-07 */
+        onCheck:p.status==="uebertragen"?null:()=>{ const zu=p.status!=="erledigt"; setze(p.id,{status:zu?"erledigt":"offen"});
+          /* INB-31: verknüpfte Inbox-Aufgabe mitschließen bzw. wieder öffnen (Stefans Klick, kein Vorschlag) */
+          if(auf&&zu&&auf.status!=="erledigt") patch(auf,{status:"erledigt",erledigt_am:new Date().toISOString(),...stufeFeld(auf)},"im Meeting abgehakt","manuell");
+          else if(auf&&!zu&&auf.status==="erledigt") patch(auf,{status:"offen"},"im Meeting wieder geöffnet","manuell");
+          toast(zu?"Abgehakt"+(auf?" – Aufgabe in der Inbox ist erledigt.":"."):"Wieder offen."); },
         onOpen:auf?()=>go("thread-"+auf.id):null,
         onPlay:p.art!=="info"&&/^(offen|bereit)$/.test(p.status||"offen")?()=>{ setze(p.id,{status:"starten",fehler:""}); toast("Läuft gleich im Hintergrund an. Die fertige Aktion erscheint hier."); }:null,
         onDel:async()=>{ try{ if(p.aufgabe_id&&byId(p.aufgabe_id)) await write(p.aufgabe_id,()=>db.doc("threads/"+p.aufgabe_id).delete());
@@ -5385,6 +5491,7 @@ function meetingNotesView(t){
 }
 function mAsk(t,frage,ov){ const ta=$("chat-in"); ta.value=frage; setPane("l"); sendChat(ov||{ziel:"code",grund:"Knopf"}); }
 function draftAntwort(t){
+  nz("antwort_entwerfen");
   const qn=[...new Set((t.quellen||[]).map(q=>(SRC[q.typ]||[q.typ])[0]))].join(", ");
   mAsk(t,"Analysiere den gesamten Kontext dieses Threads. "+(qn?"Die verknüpften Quellen ("+qn+") stehen frisch abgeholt im Kontext – lies sie nicht erneut. ":"")+"Such, was dort fehlt: andere Unterhaltungen dazu, Meetings, Artefakte, die Claude-Session – und prüf Angaben, die in anderen Systemen stehen (z. B. Deals, Tickets, Konfiguration), selbst nach. Gib mir kurz den aktuellen Stand und was jetzt zu tun ist. "+
    "Bereite dann jede nötige Aktion fertig vor – je Empfänger bzw. Aktion ein eigener antwort-Block mit Ziel (Mail, Slack-Nachricht, Jira-Ticket oder -Kommentar). Wenn gerade nichts zu tun ist, sag das und schlag Wartet oder Wiedervorlage mit Datum vor (nur Vorschlag). Braucht es einen Fix (z. B. an einer Automation), beschreibe ihn als ```aktion titel=\"…\"```-Block. "+
@@ -5396,6 +5503,7 @@ function mPrepKnopf(t){
   return h("button",{type:"button",class:"btn act-btn",disabled:laeuft(t)||(!S.ccAvail&&!sample),title:"Agenda, Vorbereitung und deine To-dos mit fertigen Aktionen jetzt erstellen",onclick:()=>meetingPrep(t)},laeuft(t)?"läuft …":"✦ Vorbereiten");
 }
 function meetingPrep(t){
+  nz("meeting_vorbereiten");
   mAsk(t,"Erstelle die komplette Vorbereitung für diesen Termin. Lies dazu alles Relevante zu Teilnehmern und Thema: Mails (Gmail), Slack, Jira, HubSpot (Firma/Deal/Ticket), meine Inbox-Threads, Goldfish und verknüpfte Artefakte. "+
    "Liefere: 1) Agenda – aus der Einladung übernehmen oder, falls keine da ist, eine sinnvolle vorschlagen; 2) Vorbereitung – Kontext, Stand je Thema, offene Punkte, Fragen an die Teilnehmer, Risiken; 3) Lösungsvorschlag – fertig ausgearbeitet, so dass ich ihn im Termin vorschlagen kann. "+
    "4) Meine To-dos vor dem Termin – was "+ICH+" selbst vorher tun muss (0–5, Verb zuerst, nur belegt). Bereite jedes To-do, das sich vorbereiten lässt, fertig als antwort-Block vor (Slack-Nachricht oder Mail an die Person, Jira-Kommentar, Termin, Text zum Einfügen) und setz in den Kopf des Blocks todo=\"<Nummer des To-dos, ab 1>\". Gesendet wird nichts, nur vorbereitet. "+
@@ -5606,7 +5714,7 @@ function renderSettings(){
   if(tab==="regeln"){ out.push(h("h3",{text:"Regeln & Score"}),h("div",{class:"setsec"},h("section",{class:"rules",id:"set-rules"}))); }
   if(tab==="daten"){
     const drafts=(()=>{ try{ return Object.keys(localStorage).filter(k=>k.startsWith("inbox.reply2.")).length; }catch(e){ return 0; } })();
-    out.push(...kdbSection(),h("h3",{text:"Daten"}),h("div",{class:"setsec"},
+    out.push(...kdbSection(),h("h3",{text:"Nutzung"}),nzPanel(),h("h3",{text:"Daten"}),h("div",{class:"setsec"},
       setRow("Aufgaben-Threads",tasksAll().length+" in der Datenbank, davon "+tasksAll().filter(t=>t.status!=="erledigt").length+" offen.",null),
       setRow("Meetings",meetsAll().length+" Termine (heute bis +14 Tage, Ältere werden nach 30 Tagen gelöscht).",null),
       setRow("Adressbuch (nur dieser Browser)",S.adr.size+" Adressen für die Empfänger-Vorschläge.",h("button",{class:"btn quiet danger",onclick:()=>{ S.adr.clear(); try{ localStorage.removeItem("inbox.adressbuch"); }catch(e){} renderSettings(); toast("Adressbuch geleert."); },text:"Leeren"})),
@@ -6991,4 +7099,5 @@ async function laufPoll(){
 }
 
 setInterval(()=>{ if(S.lauf) renderLauf(); },30000);
+nz("app_start",{ausgabe:V1_AUSGABE?"v1":"voll"});   /* NZ-02 */
 setTimeout(()=>{ if(S.lauf) laufPoll(); },2500);

@@ -763,6 +763,8 @@ table.autos{min-width:0}
 .asw[aria-checked=true] .k::after{transform:translateX(12px)}
 .asw:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r-2xl)}
 @media (prefers-reduced-motion:reduce){.asw .k,.asw .k::after{transition:none}}
+/* AUT-07: Kasten „Automation angepasst“ im Thread */
+.aut-kasten{margin:var(--sp-4) 0}
 
 /* Regeln */
 .rules{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:16px 18px;display:flex;flex-direction:column;gap:12px}
@@ -864,6 +866,10 @@ button.chip.mlink:hover{border-color:var(--accent)}
 /* INB-30: Teilnehmer-Avatare lesbar (helle, fette Initialen auf der Farbfläche) */
 .chip .av.mav{width:26px;height:26px;font-size:var(--fs-sm);font-weight:var(--fw-bold);color:var(--on-media);letter-spacing:.02em}
 .mtrow .av3 .av{color:var(--on-media);font-weight:var(--fw-bold)}
+/* INB-31: Text des Action Items hakt ebenfalls ab */
+.ap-text.klickbar{cursor:pointer}
+.ap-text.klickbar:hover{text-decoration:underline;text-decoration-color:var(--line)}
+.ap-check{min-width:24px;min-height:24px}
 
 /* Einstellungen */
 .setbtn{display:inline-flex;gap:7px;align-items:center;position:relative}

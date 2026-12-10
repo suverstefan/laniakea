@@ -1,15 +1,15 @@
 {
- "version": "20261210-1257-v1",
+ "version": "20261210-1410-v1",
  "kanal": "extern",
  "ausgabe": "v1",
- "gebaut": "2026-12-10T12:57:38+0100",
- "notiz": "Startseite im Goldfish-Aufbau: Bühne, 01/02/03, FAQ kurz, Free during beta",
+ "gebaut": "2026-12-10T14:10:03+0100",
+ "notiz": "Startseite: Your AI on steroids, Abschluss zentriert, Icon ohne Schwarz",
  "dateien": {
   "huelle.html.txt": "9231822dad2e0465fa8376234dd72cae40afdfaa1cb41de0bed89d6bffa53914",
-  "app.js": "6930b180fd318c3001ae86d11236e1fdac8d227d26426ea878382ee6c05b59db",
-  "app.css": "0387504abcb4e5789283b67527d3bd9130a7a9a6ba087d31c0a31c3a9c126291",
-  "bruecke.py.txt": "9395643880edccb4c6beabd3e5bd3c448ff52f5c11f99b13ba69e96e92503a8f",
-  "capabilities.json": "ff31860bd5d2cfadb8530c8eea0b55f271318ae68d9ceba5b61654a7e5883c1b",
-  "mitschnitt.zip.b64.txt": "89855e05ea16681f3bad20c64ddf0b692c20249a0d9bd8da07a4eee405193661"
+  "app.js": "438f554567ab026f8a8b2612fecbad8b9955ececc31633b1a21525a01a00cc70",
+  "app.css": "802cfa2e6de6399d27903f1690e3364716f72244f38b432b9256c527d098b8c8",
+  "bruecke.py.txt": "b333ef8e0b7603358de0a43f992c524d93a1f413a521c8eb64eba5af6274b614",
+  "capabilities.json": "1c0684276985ab68e82600c4e237bbd386a3d71ec8755b0f9ea58940d8479d2f",
+  "mitschnitt.zip.b64.txt": "297f53d724367ffac46cf028f8d4b80005f2085c602a7ad2541de969947f6c3d"
  }
 }
