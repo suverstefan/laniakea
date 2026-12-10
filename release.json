@@ -1,13 +1,13 @@
 {
- "version": "20261210-1242-v1",
+ "version": "20261210-1257-v1",
  "kanal": "extern",
  "ausgabe": "v1",
- "gebaut": "2026-12-10T12:42:01+0100",
- "notiz": "Startseite: Unterzeile but it doesn't manage them, Pillen und Hinweiszeile raus",
+ "gebaut": "2026-12-10T12:57:38+0100",
+ "notiz": "Startseite im Goldfish-Aufbau: Bühne, 01/02/03, FAQ kurz, Free during beta",
  "dateien": {
   "huelle.html.txt": "9231822dad2e0465fa8376234dd72cae40afdfaa1cb41de0bed89d6bffa53914",
-  "app.js": "48e8b5a1076a96a9c54e64f213916f34731571a1234ec5dc71b9ed9972d5413f",
-  "app.css": "71e1d5665a80d5b0d189618d1a79539e311097e05c15337a7ede929c3580a116",
+  "app.js": "6930b180fd318c3001ae86d11236e1fdac8d227d26426ea878382ee6c05b59db",
+  "app.css": "0387504abcb4e5789283b67527d3bd9130a7a9a6ba087d31c0a31c3a9c126291",
   "bruecke.py.txt": "9395643880edccb4c6beabd3e5bd3c448ff52f5c11f99b13ba69e96e92503a8f",
   "capabilities.json": "ff31860bd5d2cfadb8530c8eea0b55f271318ae68d9ceba5b61654a7e5883c1b",
   "mitschnitt.zip.b64.txt": "89855e05ea16681f3bad20c64ddf0b692c20249a0d9bd8da07a4eee405193661"

@@ -861,6 +861,9 @@ button.chip.mlink:hover{border-color:var(--accent)}
 .ap-text.fertig{color:var(--muted);text-decoration:line-through}
 .ap-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1);align-items:center}
 .ap-knoepfe{display:flex;gap:var(--sp-1)}
+/* INB-30: Teilnehmer-Avatare lesbar (helle, fette Initialen auf der Farbfläche) */
+.chip .av.mav{width:26px;height:26px;font-size:var(--fs-sm);font-weight:var(--fw-bold);color:var(--on-media);letter-spacing:.02em}
+.mtrow .av3 .av{color:var(--on-media);font-weight:var(--fw-bold)}
 
 /* Einstellungen */
 .setbtn{display:inline-flex;gap:7px;align-items:center;position:relative}
