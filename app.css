@@ -851,6 +851,16 @@ button.chip.mlink:hover{border-color:var(--accent)}
 .mnotes .mt-titel{flex:1 1 100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-md)}
 .mnotes .mt-datum{padding:5px 6px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-sm)}
 
+/* INB-28: Action Items je Meeting */
+.ap-panel .ui-panel{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ap-zeile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--sp-2);align-items:start;padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
+.ap-zeile:last-child{border-bottom:0}
+.ap-check{border:0;background:transparent;padding:0;cursor:pointer;margin-top:2px}
+.ap-check:disabled{cursor:default}
+.ap-t{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.ap-text.fertig{color:var(--muted);text-decoration:line-through}
+.ap-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1);align-items:center}
+.ap-knoepfe{display:flex;gap:var(--sp-1)}
 
 /* Einstellungen */
 .setbtn{display:inline-flex;gap:7px;align-items:center;position:relative}

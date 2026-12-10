@@ -1,14 +1,14 @@
 {
- "version": "20261210-1134-v1",
+ "version": "20261210-1231-v1",
  "kanal": "extern",
  "ausgabe": "v1",
- "gebaut": "2026-12-10T11:34:57+0100",
- "notiz": "Startseite: Überschrift Laniakea – Work that organizes itself",
+ "gebaut": "2026-12-10T12:31:33+0100",
+ "notiz": "Startseite: Work that organizes itself, Label Runs on your AI",
  "dateien": {
   "huelle.html.txt": "9231822dad2e0465fa8376234dd72cae40afdfaa1cb41de0bed89d6bffa53914",
-  "app.js": "3d23c659645a3d9fc00d8bdda47004b2ed712585c56acd670a4c2c75ff034d34",
-  "app.css": "87f03610da4ac0c66985b7e55b4a55c15dedb7276a38361fdda9d0a897979d59",
-  "bruecke.py.txt": "77d95b18cae5ec27dbe973b6af89dd93e659b04831643b9d63171d8f5a0c3cfc",
+  "app.js": "ed478731d271d2339d6b5a3926e592eb582b3c4694ac597b8c2cbea21a5cba93",
+  "app.css": "71e1d5665a80d5b0d189618d1a79539e311097e05c15337a7ede929c3580a116",
+  "bruecke.py.txt": "9395643880edccb4c6beabd3e5bd3c448ff52f5c11f99b13ba69e96e92503a8f",
   "capabilities.json": "ff31860bd5d2cfadb8530c8eea0b55f271318ae68d9ceba5b61654a7e5883c1b",
   "mitschnitt.zip.b64.txt": "ae70fe67d74162e4a95431949a33add7536cb48a0005ffedd2579a544ff87e12"
  }

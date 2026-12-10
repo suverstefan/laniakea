@@ -1,5 +1,5 @@
-/* Agenten-Inbox 20261210-1134-v1 – gebaut aus src/, nicht von Hand ändern */
-var APP_VERSION="20261210-1134-v1";
+/* Agenten-Inbox 20261210-1231-v1 – gebaut aus src/, nicht von Hand ändern */
+var APP_VERSION="20261210-1231-v1";
 (function(){var b=document.getElementById("boot");if(b)b.remove();document.body.insertAdjacentHTML("afterbegin","<div class=\"app\">\n<aside class=\"gside\" id=\"gside\" aria-label=\"Navigation\">\n  <div class=\"gs-drag\" id=\"gs-drag\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Breite der Seitenleiste ändern\" title=\"Ziehen zum Ändern der Breite · Doppelklick setzt zurück\" tabindex=\"0\"></div>\n  <div class=\"gs-top\"><span class=\"brand\">Laniakea</span><span class=\"spacer\"></span><button class=\"btn quiet listbtn\" id=\"gs-close\" aria-label=\"Seitenleiste schließen\" style=\"padding:3px 8px\">✕</button></div>\n  <div class=\"gs-search\">\n    <div class=\"psearch\" id=\"ps-side\"><span class=\"pchip\" id=\"tperson-chip\" hidden></span><input type=\"search\" id=\"tq\" placeholder=\"Person oder Thema suchen …\" autocomplete=\"off\" aria-label=\"Person oder Thema suchen\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"pd-side\"><div class=\"pdrop\" id=\"pd-side\" role=\"listbox\" hidden></div></div>\n    <div class=\"psearch\" id=\"cq-wrap\" hidden><input type=\"search\" id=\"cq\" placeholder=\"Thread suchen …\" autocomplete=\"off\" aria-label=\"Chat-Thread suchen\"></div>\n  </div>\n  <nav class=\"gs-feat\" aria-label=\"Funktionen\">\n    <button type=\"button\" id=\"gs-new\" title=\"Neuer Thread – Cursor steht direkt im Eingabefeld\"><span class=\"ic\">＋</span><span>Neu</span></button>\n    <button type=\"button\" id=\"nav-dash\" aria-current=\"false\"><span class=\"ic\">▦</span><span>Dashboard</span></button>\n    <button type=\"button\" id=\"nav-meet\" aria-current=\"false\"><span class=\"ic\">◷</span><span>Meetings</span><span class=\"cnt\" id=\"n-meet\">0</span></button>\n    <button type=\"button\" id=\"nav-ap\" aria-current=\"false\"><span class=\"ic\">◎</span><span>Auto-Mode</span><span class=\"cnt\" id=\"n-ap\">0</span></button>\n    <button type=\"button\" id=\"nav-auto\" aria-current=\"false\"><span class=\"ic\">⟳</span><span>Automations</span><span class=\"cnt\" id=\"n-auto\">0</span></button>\n  </nav>\n  <div class=\"gs-switch nav\" role=\"tablist\" aria-label=\"Bereich\">\n    <button id=\"nav-inbox\" aria-current=\"true\">Inbox <span class=\"cnt\" id=\"n-inbox\">0</span></button>\n    <button id=\"nav-claude\" aria-current=\"false\">Chat <span class=\"cnt\" id=\"n-claude\"></span></button>\n  </div>\n  <div class=\"gs-mod\" id=\"chat-mod\" hidden></div>\n  <div class=\"gs-list\" id=\"gs-inbox\">\n    <div class=\"tlh\">\n      <div class=\"r\" hidden><button class=\"btn quiet\" id=\"tl-back\">← Übersicht</button><button class=\"btn quiet\" id=\"tl-new\">+ Neu</button><button class=\"btn quiet\" id=\"tl-close\">✕</button></div>\n      <div class=\"mtabs\" id=\"ttabs\" role=\"tablist\"></div>\n    </div>\n    <div class=\"tlb\" id=\"tl-rows\"></div>\n  </div>\n  <div class=\"gs-list\" id=\"gs-claude\" hidden>\n    <div class=\"tlh\">\n      <div class=\"r gs-h\"><b id=\"cl-titel\">Claude-Threads</b><span class=\"spacer\"></span><button class=\"btn quiet\" id=\"cl-reload\" style=\"padding:2px 8px\" title=\"Liste neu laden\">↻</button></div>\n      <div class=\"mtabs\" id=\"cl-tabs\" role=\"tablist\"></div>\n    </div>\n    <div class=\"tlb\" id=\"cl-rows\"></div>\n  </div>\n  <div class=\"gs-foot\">\n    <div id=\"mod-sw\" class=\"modswrow\"></div>\n    <div id=\"upd-chip\" class=\"upd-chip\" hidden></div>\n    <div class=\"r\"><span id=\"pv-sw\"></span><span class=\"spacer\"></span><button class=\"btn quiet setbtn\" id=\"btn-settings\" aria-label=\"Einstellungen\" title=\"Einstellungen\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg><span>Einstellungen</span><span class=\"setdot\" id=\"set-dot\" hidden></span></button></div>\n  </div>\n</aside>\n<div class=\"wrap\">\n  <header class=\"top mtop\"><button class=\"btn quiet\" id=\"gs-open\" aria-label=\"Seitenleiste öffnen\">☰</button><span class=\"brand\">Laniakea</span><span id=\"pv-sw-m\"></span></header>\n\n  <section id=\"v-inbox\">\n    <div class=\"ibar\">\n      <div class=\"sub\" id=\"subtabs\" role=\"tablist\"></div>\n      <span class=\"spacer\"></span>\n      <button class=\"btn\" id=\"btn-new\" type=\"button\">+ Neuer Thread</button>\n      <div class=\"psearch\" id=\"ps-main\"><span class=\"pchip\" id=\"person-chip\" hidden></span><input type=\"search\" id=\"q\" placeholder=\"Person oder Thema suchen ( / )\" autocomplete=\"off\" aria-label=\"Person oder Thema suchen\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"pd-main\"><div class=\"pdrop\" id=\"pd-main\" role=\"listbox\" hidden></div></div>\n      <select id=\"src\" aria-label=\"Nach Quelle filtern\"><option value=\"\">Alle Quellen</option></select>\n      <select id=\"grp\" aria-label=\"Gruppieren\"><option value=\"prio\">Nach Score</option><option value=\"status\">Nach Status</option></select>\n    </div>\n    <p class=\"note keys\" style=\"margin:8px 2px 0\">Tastatur: <b>j</b>/<b>k</b> wechseln · <b>Enter</b> öffnen · <b>e</b> erledigt · <b>w</b> wartet · <b>r</b> Wiedervorlage · <b>u</b> Update · <b>/</b> suchen</p>\n    <div class=\"list\" id=\"list\" style=\"margin-top:12px\"><div class=\"empty\">Threads werden geladen …</div></div>\n  </section>\n\n  <section id=\"v-meet\" hidden></section>\n  <section id=\"v-privat\" hidden></section>\n  <section id=\"v-set\" hidden><div class=\"setwrap\"><nav class=\"setnav\" id=\"set-nav\" aria-label=\"Einstellungen\"></nav><div class=\"setbody\" id=\"set-body\"></div></div></section>\n  <section id=\"v-auto\" hidden></section>\n  <section id=\"v-ap\" hidden></section>\n  <section id=\"v-dash\" hidden></section>\n  <section id=\"v-claude\" hidden>\n    <div class=\"cview\" id=\"cview\">\n      <section class=\"pane l\" aria-label=\"Claude-Verlauf\">\n        <div class=\"ph\" id=\"c-head\"></div>\n        <div class=\"pb\" id=\"c-body\"></div>\n        <form class=\"cbox\" id=\"c-form\">\n          <textarea id=\"c-in\" rows=\"2\" placeholder=\"Antwort an Claude in diesem Thread …\" aria-label=\"Nachricht an Claude\"></textarea>\n          <div class=\"cb\"><span class=\"note\" id=\"c-st\" style=\"font-size:var(--fs-md)\"></span><span class=\"spacer\"></span><button type=\"button\" class=\"btn quiet\" id=\"c-stop\" hidden>Stopp</button><button type=\"submit\" class=\"roundsend\" id=\"c-send\" aria-label=\"An Claude senden\">↑</button></div>\n        </form>\n      </section>\n      <section class=\"pane r cres\" aria-label=\"Ergebnisse und Vorschau\">\n        <div class=\"ph\" id=\"cr-head\"></div>\n        <div class=\"pb\" id=\"cr-body\"></div>\n      </section>\n    </div>\n  </section>\n\n  <section id=\"v-thread\" hidden>\n    <div class=\"tview\" id=\"tview\">\n      <div class=\"tmainc\">\n        <div class=\"tnav\" id=\"t-nav\"></div>\n        <div class=\"thead\" id=\"t-head\"></div>\n        <div class=\"ptog\" role=\"tablist\"><button id=\"tog-l\" aria-current=\"true\">Claude</button><button id=\"tog-r\" aria-current=\"false\">Nachrichten</button></div>\n        <div class=\"panes show-l\" id=\"panes\">\n          <section class=\"pane l\" aria-label=\"Claude-Thread\">\n            <div class=\"ph\" id=\"l-head\"></div>\n            <div class=\"pb\" id=\"l-body\"></div>\n            <form class=\"cbox\" id=\"composer\">\n              <div class=\"cmdlist\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Befehle\" hidden></div>\n              <div class=\"imgs\" id=\"chat-imgs\"></div>\n              <textarea id=\"chat-in\" rows=\"2\" placeholder=\"Claude antworten … Bilder einfügen mit ⌘V ( c )\" aria-label=\"Nachricht an Claude\"></textarea>\n              <div class=\"cb\">\n                <button type=\"button\" class=\"clip\" id=\"chat-clip\" title=\"Bild anhängen\" aria-label=\"Bild anhängen\">📎</button>\n                <input type=\"file\" id=\"chat-file\" accept=\"image/png,image/jpeg,image/webp,image/gif\" multiple hidden>\n                <select id=\"chat-mode\" aria-label=\"Wer bearbeitet den Auftrag\"><option value=\"auto\">Auto · lokal zuerst</option><option value=\"code\">Claude Code · alle Werkzeuge</option><option value=\"tief\">Inbox-Claude · gründlich</option><option value=\"schnell\">Inbox-Claude · schnell</option></select>\n                <button type=\"button\" class=\"btn quiet\" id=\"chat-cc\" title=\"Auftrag mit Thread-Kontext für die Claude-Session kopieren\" style=\"font-size:var(--fs-md);padding:3px 8px\">In Claude Code fragen</button>\n                <span class=\"note\" id=\"chat-st\"></span>\n                <span class=\"spacer\"></span>\n                <button type=\"button\" class=\"btn quiet\" id=\"chat-stop\" hidden>Stopp</button>\n                <button type=\"submit\" class=\"roundsend\" id=\"chat-send\" aria-label=\"An Claude senden\">↑</button>\n              </div>\n            </form>\n          </section>\n          <section class=\"pane r\" aria-label=\"Nachrichtenverlauf\">\n            <div class=\"ph\" id=\"r-head\"></div>\n            <div class=\"pb\" id=\"r-body\"></div>\n            <div id=\"r-comp\"></div>\n          </section>\n        </div>\n      </div>\n    </div>\n  </section>\n</div>\n</div>\n<aside class=\"vdrawer\" id=\"vdrawer\" aria-label=\"Vorschau\" hidden><div class=\"vbox\" id=\"vd-box\"></div></aside>\n<div class=\"menu\" id=\"menu\" role=\"menu\" hidden></div>\n<div class=\"toast\" id=\"toast\" role=\"status\" hidden></div>");})();
 var AUSGABE="v1";
 /* ---------------- Lokaler Host: Laniakea ohne Claude-Artefakt ----------------
@@ -1335,7 +1335,6 @@ function renderLeft(){
       ui.stack("tight",t.uebergabe.getan&&ui.note("Getan: "+t.uebergabe.getan),t.uebergabe.offen&&ui.note("Offen: "+t.uebergabe.offen),t.uebergabe.probleme&&ui.note("Probleme: "+t.uebergabe.probleme))),
     t.entwurf&&h("div",{class:"md"},h("div",{class:"antwort",text:t.entwurf})),
     t.entwurf&&!S.ro&&h("div",{class:"cl-acts"},h("button",{class:"btn act-btn",onclick:e=>takeOver(t.entwurf,t.entwurf_ziel?{ziel:t.entwurf_ziel,an:t.entwurf_an||""}:null,t.naechster_schritt||"",e.currentTarget),text:"↪ Antwort übernehmen"+(t.entwurf_ziel?" ("+zielLabel({ziel:t.entwurf_ziel,an:t.entwurf_an})+")":"")}),copyBtn(()=>t.entwurf))));
-  if(isMeet(t)){ const tp=mTodoPanel(t); if(tp) out.push(tp); }   /* INB-26 */
   const tr=(S.tr?.nachrichten||[]);
   if(tr.length){
     if(S.tr.gesamt&&S.tr.gesamt>tr.length) out.push(h("div",{class:"divider",text:"ältere Teile der Session nur in der Claude-App"}));
@@ -5301,23 +5300,62 @@ function renderMHead(){
       h("span",{class:"av",style:"width:22px;height:22px;font-size:var(--fs-2xs);background:"+avFarbe(p.name||p.email),text:initials(p.name||p.email)}),
       (p.name||p.email)+(p.ich?" (ich)":""))),tn.length>14&&h("span",{class:"note",text:"+"+(tn.length-14)+" weitere"})));
 }
-/* INB-26: Meine To-dos vor dem Termin im Agent-Bereich – je To-do die fertig vorbereitete Aktion (Klick öffnet rechts zum Prüfen und Senden) */
-function mTodoPanel(t){
-  const td=t.vorbereitung_noetig?(t.vorbereitung_todos||[]):[]; if(!td.length||mEnd(t)<new Date()) return null;
-  const ak=String(t.vorbereitung_aktionen||""), nr=b=>Number((String(b.kopf||"").match(/todo\s*=\s*"(\d+)"/)||[])[1]||0);
-  const erl=t.status==="erledigt";
-  const zeilen=td.map((x,i)=>{ const akt=ak?agAktionen(ak,b=>nr(b)===i+1):[];
-    return ui.stack("tight",ui.checkItem(String(x),erl?"erledigt":"offen"),
-      akt.length?ui.list(...akt):null); });
-  const rest=ak?agAktionen(ak,b=>!nr(b)||nr(b)>td.length):[];
-  return ui.panel({cls:"wash"},ui.head("Deine To-dos vor dem Termin",t.vorbereitung_grund||"Klick auf eine Aktion öffnet sie rechts – prüfen, bearbeiten, senden"),...zeilen,rest.length?ui.list(...rest):null);
+/* INB-28: Action Items je Meeting – rechts oben, mit Status je Punkt.
+   Gruppen: aus dem letzten Termin (mitgenommen) · vor dem Termin (vorbereitung_todos + fertige Aktionen, INB-26) · aus dem Meeting (aktionspunkte).
+   ▶ schreibt nur status "starten" – die Brücke (aktionspunkte_abgleich, jede Minute) bereitet die Aktion vor; 🗑 löscht (mit Inbox-Aufgabe). Gesendet wird nie selbst. */
+const AP_STATUS={offen:["",""],starten:["startet gleich …","accent"],laeuft:["wird vorbereitet …","accent"],bereit:["Aktion bereit","ok"],erledigt:["erledigt","ok"]};
+const apJetzt=()=>new Date().toISOString();
+function apUpdate(t,daten){ return write(t.id,()=>db.doc("threads/"+t.id).update(daten)).catch(e=>toast(dbText(e),true)); }
+function apZeile(o){
+  const fertig=o.status==="erledigt"||o.status==="uebertragen";
+  const [lbl,ton]=AP_STATUS[o.status]||["",""];
+  let scharf=null;
+  const del=o.onDel?ui.btn("🗑","quiet",{title:"Löschen, wenn der Punkt falsch ist",disabled:S.ro,onclick:()=>{
+    if(!scharf){ del.textContent="Löschen?"; scharf=setTimeout(()=>{ scharf=null; del.textContent="🗑"; },4000); return; }
+    clearTimeout(scharf); o.onDel(); }}):null;
+  return h("div",{class:"ap-zeile"},
+    h("button",{type:"button",class:"ap-check",title:o.onCheck?(fertig?"Wieder öffnen":"Als erledigt abhaken"):"",disabled:S.ro||!o.onCheck,onclick:o.onCheck||null},ui.check(fertig?"erledigt":/^(starten|laeuft)$/.test(o.status)?"aktiv":"offen")),
+    h("div",{class:"ap-t"},
+      h("span",{class:"ap-text"+(fertig?" fertig":""),text:o.text}),
+      h("div",{class:"ap-meta"},o.wer&&o.wer!=="ich"?ui.badge(o.wer):null,lbl?ui.badge(lbl,ton):null,o.meta?ui.note(o.meta):null),
+      o.notiz?ui.note(o.notiz):null,
+      o.fehler?h("span",{class:"ui-err",text:o.fehler}):null,
+      o.aktionen&&o.aktionen.length?ui.list(...o.aktionen):null),
+    h("div",{class:"ap-knoepfe"},
+      o.onOpen?ui.btn("Inbox ›","quiet",{title:"Aufgabe in der Inbox öffnen",onclick:o.onOpen}):null,
+      o.onPlay?ui.btn("▶","quiet",{title:"Im Hintergrund vorbereiten lassen (Nachricht o. Ä., gesendet wird nichts)",disabled:S.ro,onclick:o.onPlay}):null,
+      del));
+}
+function mAktionsPanel(t){
+  const vor=t.vorbereitung_noetig?(t.vorbereitung_todos||[]):[], mit=t.mitgenommen||[], aps=(t.aktionspunkte||[]).filter(p=>p&&p.status!=="geloescht");
+  if(!vor.length&&!mit.length&&!aps.length) return null;
+  const teile=[];
+  if(mit.length) teile.push(ui.head("Aus dem letzten Termin"),...mit.map((m,i)=>apZeile({text:m.text,wer:m.wer,status:m.status||"offen",
+    meta:"aus „"+(m.aus_titel||"Termin")+"“"+(m.aus_datum?" am "+dshort(m.aus_datum):""),
+    onCheck:()=>apUpdate(t,{mitgenommen:mit.map((x,j)=>j===i?{...x,status:x.status==="erledigt"?"offen":"erledigt",am:apJetzt()}:x)})})));
+  if(vor.length){ const ak=String(t.vorbereitung_aktionen||""), nr=b=>Number((String(b.kopf||"").match(/todo\s*=\s*"(\d+)"/)||[])[1]||0), erl=t.vorbereitung_erledigt||[];
+    teile.push(ui.head("Vor dem Termin",t.vorbereitung_grund||""),...vor.map((x,i)=>{ const akt=ak?agAktionen(ak,b=>nr(b)===i+1):[];
+      return apZeile({text:String(x),status:erl.includes(i)||t.status==="erledigt"?"erledigt":akt.length?"bereit":"offen",aktionen:akt,
+        onCheck:()=>apUpdate(t,{vorbereitung_erledigt:erl.includes(i)?erl.filter(k=>k!==i):[...erl,i]})}); }));
+    const rest=ak?agAktionen(ak,b=>!nr(b)||nr(b)>vor.length):[]; if(rest.length) teile.push(ui.list(...rest)); }
+  if(aps.length){ const setze=(id,neu)=>apUpdate(t,{aktionspunkte:(byId(t.id)?.aktionspunkte||t.aktionspunkte).map(p=>p.id===id?{...p,...neu,am:apJetzt()}:p)});
+    teile.push(ui.head("Aus dem Meeting",aps.filter(p=>/^(erledigt|uebertragen)$/.test(p.status)).length+" von "+aps.length+" erledigt"),...aps.map(p=>{
+      const auf=p.aufgabe_id?byId(p.aufgabe_id):null;
+      return apZeile({text:p.text,wer:p.wer,status:p.status||"offen",notiz:p.notiz,fehler:p.fehler,aktionen:p.aktion?agAktionen(p.aktion):[],
+        meta:p.status==="uebertragen"?"→ im "+(p.ziel_label||"nächsten Termin"):[auf?"in deiner Inbox":"",p.faellig?"bis "+dshort(p.faellig):""].filter(Boolean).join(" · "),
+        onCheck:p.status==="uebertragen"?null:()=>setze(p.id,{status:p.status==="erledigt"?"offen":"erledigt"}),
+        onOpen:auf?()=>go("thread-"+auf.id):null,
+        onPlay:p.art!=="info"&&/^(offen|bereit)$/.test(p.status||"offen")?()=>{ setze(p.id,{status:"starten",fehler:""}); toast("Läuft gleich im Hintergrund an. Die fertige Aktion erscheint hier."); }:null,
+        onDel:async()=>{ try{ if(p.aufgabe_id&&byId(p.aufgabe_id)) await write(p.aufgabe_id,()=>db.doc("threads/"+p.aufgabe_id).delete());
+            const cur=byId(t.id)||t; await write(t.id,()=>db.doc("threads/"+t.id).update({aktionspunkte:(cur.aktionspunkte||[]).map(x=>x.id===p.id?{...x,status:"geloescht",am:apJetzt()}:x),aufgaben_ids:(cur.aufgaben_ids||[]).filter(i=>i!==p.aufgabe_id)}));
+            toast("Gelöscht."); }catch(e){ toast(dbText(e),true); } }}); })); }
+  return h("section",{class:"ap-panel"},h("h3",{text:"Action Items"}),ui.panel({},...teile));
 }
 function meetingNotesView(t){
   const sec=(titel,extra,...kids)=>h("section",null,h("h3",null,titel,extra),...kids);
   const mdBox=(text,cls)=>h("div",{class:"box cl-ai"+(cls?" "+cls:"")},md(text));
   const out=[];
-  if(t.vorbereitung_noetig&&(t.vorbereitung_todos||[]).length) out.push(sec("Deine To-dos vor dem Termin",null,   /* INB-25 */
-    t.vorbereitung_grund?ui.note(t.vorbereitung_grund):null, ui.stack("tight",...t.vorbereitung_todos.map(x=>ui.checkItem(String(x),t.status==="erledigt"?"erledigt":"offen")))));
+  { const ap=mAktionsPanel(t); if(ap) out.push(ap); }   /* INB-28 (ersetzt die To-do-Liste von INB-25 an dieser Stelle) */
   out.push(sec("Agenda",t.agenda?h("span",{class:"mpill agenda",text:t.agenda_quelle==="Einladung"?"aus der Einladung":"von uns vorbereitet"}):null,
     t.agenda?mdBox(t.agenda):h("p",{class:"note",text:"Noch keine Agenda. Die Morgen-Vorbereitung übernimmt sie aus der Einladung oder schlägt eine vor (auch um 8:30, 12 und 16 Uhr)."})));
   if(t.zusammenfassung||t.naechster_schritt) out.push(sec("Worum es geht",null,h("div",{class:"box cl-ai"},t.zusammenfassung&&md(t.zusammenfassung),t.naechster_schritt&&h("p",{style:"margin:0"},h("b",{text:"Ziel: "}),t.naechster_schritt))));
@@ -5330,8 +5368,9 @@ function meetingNotesView(t){
   if((t.stimmen_offen||[]).length) out.push(sec("Wer spricht hier?",null,mStimmen(t)));   /* MTG-11 */
   const nach=[];
   if(t.notizen_zusammenfassung) nach.push(mdBox(t.notizen_zusammenfassung));
-  if(t.notizen_action_items) nach.push(h("div",null,h("h4",{style:"margin:6px 0",text:"Action Items"}),mdBox(t.notizen_action_items)));
-  { const auf=tasksAll().filter(x=>x.aus_meeting===t.id||(t.aufgaben_ids||[]).includes(x.id));
+  const neuModell=Array.isArray(t.aktionspunkte)&&t.aktionspunkte.length;   /* INB-28: Action Items stehen oben im Kasten */
+  if(t.notizen_action_items&&!neuModell) nach.push(h("div",null,h("h4",{style:"margin:6px 0",text:"Action Items"}),mdBox(t.notizen_action_items)));
+  if(!neuModell){ const auf=tasksAll().filter(x=>x.aus_meeting===t.id||(t.aufgaben_ids||[]).includes(x.id));
     if(auf.length&&!t.aufgaben_bestaetigt_am&&!S.ro) nach.unshift(mAufgabenPruefen(t,auf));   /* MTG-12 */
     else if(auf.length) nach.push(h("div",null,h("h4",{style:"margin:6px 0",text:"In deiner Inbox"}),h("div",{class:"box",style:"padding:6px"},auf.map(x=>h("button",{type:"button",class:"mtask",onclick:()=>go("thread-"+x.id)},
       h("span",{class:"check"+(x.status==="erledigt"?" done":""),"aria-hidden":"true",text:"✓"}),h("span",{class:"tt",text:x.titel||""}),h("span",{class:"note",text:STATUS[x.status||"neu"]+(x.faellig?" · fällig "+dshort(x.faellig):"")}))))));
