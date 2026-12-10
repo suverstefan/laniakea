@@ -130,6 +130,7 @@
           "verbrauch",
           "update_status",
           "update_holen", "update_pruefen",
+          "extern_status", "extern_veroeffentlichen", "mitschnitt_status", "mitschnitt_starten",
           "kontext_einlesen",
           "kontext_entfernen",
           "kontext_suchen",

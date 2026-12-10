@@ -117,6 +117,28 @@ TOOLS = [
         "inputSchema": {"type": "object", "properties": {"nur_pruefen": {"type": "boolean"}, "erzwingen": {"type": "boolean", "description": "auch bei gleicher Version neu einspielen"}}},
     },
     {
+        "name": "mitschnitt_status",
+        "description": "Meeting-Rekorder (MTG-10): ob der Rekorder installiert ist und ob gerade eine Aufnahme läuft (mit Titel und Start). Nur lesend.",
+        "inputSchema": {"type": "object", "properties": {}},
+        "annotations": {"readOnlyHint": True},
+    },
+    {
+        "name": "mitschnitt_starten",
+        "description": "Meeting-Rekorder (MTG-10): startet die Aufnahme für ein Meeting sofort (Rekorder-Fenster mit Live-Text, Pause, Beenden, Verwerfen). Nur nach Klick des Nutzers.",
+        "inputSchema": {"type": "object", "properties": {"meeting_id": {"type": "string"}}, "required": ["meeting_id"]},
+    },
+    {
+        "name": "extern_status",
+        "description": "Ausgabe für Externe (REL-17): ob der Quellordner da ist, welche Version online ist und ob gerade ein Veröffentlichen läuft (mit den letzten Log-Zeilen). Nur lesend.",
+        "inputSchema": {"type": "object", "properties": {}},
+        "annotations": {"readOnlyHint": True},
+    },
+    {
+        "name": "extern_veroeffentlichen",
+        "description": "Ausgabe für Externe (REL-17): baut aus dem Quellordner eine neue Version (Kanal extern), prüft sie und veröffentlicht sie auf der eigenen Web-Adresse. Nur nach Klick des Nutzers. Läuft im Hintergrund, Stand über extern_status.",
+        "inputSchema": {"type": "object", "properties": {"notiz": {"type": "string", "description": "kurze Release-Notiz"}}, "required": ["notiz"]},
+    },
+    {
         "name": "update_pruefen",
         "description": "Release-Kanal: schaut nach, ob es eine neue Version gibt (liest nur release.json aus dem Release-Artefakt, höchstens alle 15 Min.). Spielt nichts ein und ändert die Inbox nicht.",
         "inputSchema": {"type": "object", "properties": {}},
@@ -397,7 +419,7 @@ TOOLS = [
     {
         "name": "google_verbinden",
         "description": "Startet den Google-Login im Browser (Loopback 127.0.0.1 + PKCE) für eine Stufe: basis (Gmail senden), kalender, lesen (Gmail lesen/ändern), dateien (nur eigene Dateien). Erteilte Stufen bleiben. Nur auf Stefans Klick. Antwort {ok, laeuft, url, geoeffnet}; Ergebnis danach über google_status.",
-        "inputSchema": {"type": "object", "properties": {"stufe": {"type": "string", "enum": ["basis", "kalender", "lesen", "dateien"]}, "nicht_oeffnen": {"type": "boolean"}}},
+        "inputSchema": {"type": "object", "properties": {"stufe": {"type": "string", "enum": ["alle", "basis", "kalender", "lesen", "dateien"]}, "nicht_oeffnen": {"type": "boolean"}}},
     },
     {
         "name": "google_trennen",
@@ -1531,7 +1553,7 @@ def main():
 
 def werkzeug_tabelle():
     """Alle Brücken-Werkzeuge: Name → Funktion (MCP über stdio und lokaler Host)."""
-    return {"auftrag_starten": starten, "lernen_starten": lernen_starten, "auftrag_status": status, "auftrag_schritt": auftrag_schritt, "auftrag_stoppen": stoppen, "befehle_liste": befehle_liste, "oeffnen": oeffnen, "automationen_lesen": automationen_lesen, "automation_prompt_speichern": automation_prompt_speichern, "claude_threads": claude_threads, "claude_thread_lesen": claude_thread_lesen, "datei_lesen": datei_lesen, "bild_holen": bild_holen, "artefakt_quelle": artefakt_quelle, "autopilot_starten": autopilot_starten, "lokal_status": lokal_status, "lokal_ausfuehren": lokal_ausfuehren, "verbrauch": verbrauch, "update_status": update_status, "update_holen": update_holen, "update_pruefen": update_pruefen, "kontext_einlesen": kontext_einlesen, "kontext_entfernen": kontext_entfernen, "kontext_suchen": kontext_suchen, "kontext_status": kontext_status, "kontext_nachembed": kontext_nachembed, "quelle_lesen": quelle_lesen, "router_vorhersage": router_vorhersage, "router_label": router_label, "router_beispiele": router_beispiele, "router_beispiel_setzen": router_beispiel_setzen, "router_seeds_anlegen": router_seeds_anlegen, "router_kalibrieren": router_kalibrieren, "router_status": router_status, **HUB_FN, **LW_FN, **SLACK_FN, **GOOGLE_FN, **WEGE_FN, **WISSEN_FN, **MOBIL_FN, **IDB_FN, **BESTAND_FN, **EINR_FN, **GEM_FN}
+    return {"auftrag_starten": starten, "lernen_starten": lernen_starten, "auftrag_status": status, "auftrag_schritt": auftrag_schritt, "auftrag_stoppen": stoppen, "befehle_liste": befehle_liste, "oeffnen": oeffnen, "automationen_lesen": automationen_lesen, "automation_prompt_speichern": automation_prompt_speichern, "claude_threads": claude_threads, "claude_thread_lesen": claude_thread_lesen, "datei_lesen": datei_lesen, "bild_holen": bild_holen, "artefakt_quelle": artefakt_quelle, "autopilot_starten": autopilot_starten, "lokal_status": lokal_status, "lokal_ausfuehren": lokal_ausfuehren, "verbrauch": verbrauch, "update_status": update_status, "update_holen": update_holen, "update_pruefen": update_pruefen, "extern_status": extern_status, "extern_veroeffentlichen": extern_veroeffentlichen, "mitschnitt_starten": mitschnitt_starten, "mitschnitt_status": mitschnitt_status, "kontext_einlesen": kontext_einlesen, "kontext_entfernen": kontext_entfernen, "kontext_suchen": kontext_suchen, "kontext_status": kontext_status, "kontext_nachembed": kontext_nachembed, "quelle_lesen": quelle_lesen, "router_vorhersage": router_vorhersage, "router_label": router_label, "router_beispiele": router_beispiele, "router_beispiel_setzen": router_beispiel_setzen, "router_seeds_anlegen": router_seeds_anlegen, "router_kalibrieren": router_kalibrieren, "router_status": router_status, **HUB_FN, **LW_FN, **SLACK_FN, **GOOGLE_FN, **WEGE_FN, **WISSEN_FN, **MOBIL_FN, **IDB_FN, **BESTAND_FN, **EINR_FN, **GEM_FN}
 
 
 ARTEFAKT_URL = KONFIG.get("artefakt_url") or "https://claude.ai/artifact/JstcD2a8neU47TkQL5RpDZ"
@@ -3653,6 +3675,7 @@ GOOGLE_STUFEN = {
     "lesen": ["https://www.googleapis.com/auth/gmail.modify"],
     "dateien": ["https://www.googleapis.com/auth/drive.file"],
 }
+GOOGLE_ALLE = ("basis",)   # E-48: nur E-Mail + Gmail senden – Kalender/Dateien nutzt Laniakea noch nicht, Google prüft nur Genutztes (E-46: nie Gmail lesen)
 _GOOGLE_LESEN = {"https://www.googleapis.com/auth/gmail.modify", "https://www.googleapis.com/auth/gmail.readonly",
                  "https://www.googleapis.com/auth/gmail.metadata", "https://mail.google.com/"}
 _GOOGLE = {"zugang": None, "zugang_bis": 0, "login": None, "fehler": None}
@@ -3820,8 +3843,8 @@ def google_status(args=None):
 def google_verbinden(args=None):
     """Startet den Login im Browser (Loopback + PKCE) für eine Stufe; bereits erteilte Stufen bleiben (include_granted_scopes)."""
     import base64, hashlib, http.server, secrets, threading, urllib.parse
-    stufe = str((args or {}).get("stufe") or "basis")
-    if stufe not in GOOGLE_STUFEN:
+    stufe = str((args or {}).get("stufe") or "alle")   # ENT-22: Standard = alle Rechte in einer Anmeldung
+    if stufe != "alle" and stufe not in GOOGLE_STUFEN:
         return {"ok": False, "fehler": "stufe"}
     c = _google_client()
     if not c:
@@ -3830,7 +3853,9 @@ def google_verbinden(args=None):
     if alt and alt.get("laeuft") and time.time() - alt.get("t", 0) < 300:
         return {"ok": True, "laeuft": True, "url": alt.get("url"), "geoeffnet": False}
     g = _google_gespeichert() or {}
-    scopes = sorted(set(GOOGLE_STUFEN["basis"]) | set(GOOGLE_STUFEN[stufe]) | set(g.get("scopes") or []))
+    # ENT-22/E-46: „alle“ = senden + Kalender + eigene Dateien, ohne Gmail lesen (eingeschränkt → CASA); Lesen läuft über den Gmail-Konnektor von Claude
+    gewuenscht = set().union(*(v for k, v in GOOGLE_STUFEN.items() if k in GOOGLE_ALLE)) if stufe == "alle" else set(GOOGLE_STUFEN["basis"]) | set(GOOGLE_STUFEN[stufe])
+    scopes = sorted(gewuenscht | set(g.get("scopes") or []))
     verifier = secrets.token_urlsafe(64)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
     state = secrets.token_urlsafe(24)
@@ -5473,6 +5498,87 @@ def _upd_claude(prompt, cwd):
     return d.get("result") or ""
 
 
+# ---------------- (L) Für Externe veröffentlichen (REL-17) ----------------
+# Nur dort, wo der Quellordner liegt (Entwickler-Mac). Ruft werkzeuge/release.py extern … --ja auf,
+# das baut, Firmenbezug sperrt, pusht und die neue Version über https gegenprüft.
+EXT_DIR = os.path.join(UPD_BASIS, "extern-release")
+EXT_STATUS = os.path.join(EXT_DIR, "status.json")
+EXT_LOG = os.path.join(EXT_DIR, "lauf.log")
+
+
+def _ext_quelle():
+    q = os.path.expanduser(KONFIG.get("quelle_ordner") or "~/Desktop/Claude/agenten-inbox")
+    ziele = _upd_json(os.path.join(q, "werkzeuge", "release-ziele.json"))
+    if not os.path.isfile(os.path.join(q, "werkzeuge", "release.py")) or not ziele.get("extern"):
+        return None, None
+    return q, ziele["extern"].rstrip("/")
+
+
+EXT_PROC = {}
+
+
+def _ext_laeuft(st):
+    pid = st.get("pid")
+    if not st.get("laeuft") or not pid:
+        return False
+    p = EXT_PROC.get(int(pid))
+    if p is not None:          # eigenes Kind: poll() räumt auch den Zombie ab
+        return p.poll() is None
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except Exception:
+        return False
+
+
+def extern_status(args=None):
+    import urllib.request
+    q, url = _ext_quelle()
+    if not q:
+        return {"verfuegbar": False}
+    st = _upd_json(EXT_STATUS)
+    laeuft = _ext_laeuft(st)
+    zeilen = []
+    try:
+        zeilen = [z.rstrip() for z in open(EXT_LOG, encoding="utf-8", errors="replace").read().splitlines() if z.strip()]
+    except Exception:
+        pass
+    if st.get("laeuft") and not laeuft:
+        ok = any(" ist im Kanal extern" in z for z in zeilen)
+        st = dict(st, laeuft=False, ergebnis="fertig" if ok else "fehler", ende=st.get("ende") or time.time())
+        os.makedirs(EXT_DIR, exist_ok=True)
+        json.dump(st, open(EXT_STATUS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    online = ""
+    try:
+        with urllib.request.urlopen(url + "/release.json?t=" + str(int(time.time())), timeout=8) as r:
+            online = json.loads(r.read(200000).decode("utf-8")).get("version", "")
+    except Exception:
+        pass
+    return {"verfuegbar": True, "url": url + "/", "online": online, "laeuft": laeuft,
+            "ergebnis": st.get("ergebnis", ""), "notiz": st.get("notiz", ""), "start": st.get("start"),
+            "ende": st.get("ende"), "log": zeilen[-8:]}
+
+
+def extern_veroeffentlichen(args):
+    q, url = _ext_quelle()
+    if not q:
+        return {"ok": False, "fehler": "Hier liegt kein Quellordner mit Kanal extern."}
+    notiz = " ".join(str((args or {}).get("notiz") or "").split())[:200]
+    if not notiz:
+        return {"ok": False, "fehler": "Bitte eine kurze Notiz angeben."}
+    st = _upd_json(EXT_STATUS)
+    if _ext_laeuft(st):
+        return {"ok": False, "laeuft": True, "fehler": "Veröffentlichen läuft schon."}
+    os.makedirs(EXT_DIR, exist_ok=True)
+    log = open(EXT_LOG, "w", encoding="utf-8")
+    p = subprocess.Popen([sys.executable, os.path.join(q, "werkzeuge", "release.py"), "extern", notiz, "--ja"],
+                         cwd=q, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+    EXT_PROC[p.pid] = p
+    st = {"laeuft": True, "pid": p.pid, "notiz": notiz, "start": time.time(), "ergebnis": ""}
+    json.dump(st, open(EXT_STATUS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return {"ok": True, "laeuft": True, "url": url + "/"}
+
+
 def _upd_ist_web(url):
     """REL-15: Release-Quelle ist eine normale Web-Adresse (z. B. GitHub Pages) statt eines Claude-Artefakts."""
     u = str(url or "")
@@ -5630,17 +5736,20 @@ def update_runner(a):
             _upd_status_setzen(phase="faehigkeiten")
             basis = _upd_json(os.path.join(neu, "capabilities.json"), {})
             try:   # Laniakea-Grundstock + alle verbundenen Konnektoren dieses Nutzers
-                caps_neu = faehigkeiten_zusammensetzen(basis, bestand_holen())
+                bst = bestand_holen()
+                caps_neu = faehigkeiten_zusammensetzen(basis, bst)
+                gesperrt = konnektoren_aus()
                 if auto:   # automatischer Abgleich: Bisheriges bleibt, es kommt nur etwas dazu
                     bisher = {x["server"]: x for x in ((stand.get("faehigkeiten") or {}).get("mcp") or {}).get("servers", [])}
                     jetzt = {x["server"]: x for x in caps_neu["mcp"]["servers"]}
                     for n, x in bisher.items():
-                        if any(p in n for p in PRIVAT_SERVER):   # QUE-14: Privates nie aus dem alten Stand zurückholen
+                        if any(p in n for p in PRIVAT_SERVER) or n in gesperrt:   # QUE-14/15: Privates und Ausgeschaltetes nie zurückholen
                             continue
                         if n not in jetzt:
                             caps_neu["mcp"]["servers"].append(x)
                         else:
                             jetzt[n]["tools"] = sorted(set(jetzt[n]["tools"]) | set(x.get("tools") or []))
+                    _caps_kappen(caps_neu, bisher)
             except Exception as e:
                 print("Bestand nicht lesbar, nehme Release-Fähigkeiten:", e, file=sys.stderr)
                 caps_neu = basis
@@ -5688,7 +5797,15 @@ Wird Schritt 2 trotzdem mit einer neueren Live-Version abgelehnt, sende Schritt 
             tmp = ziel + ".neu"
             shutil.copy2(kand, tmp)
             os.replace(tmp, ziel)  # laufender MCP-Server lädt sich beim nächsten Aufruf selbst neu
-        neu_stand = {"version": ver, "zeit": time.time(), "dateien": sha, "capabilities": sha.get("capabilities.json"),
+        mitschnitt_stand = stand.get("mitschnitt")
+        if sha.get("mitschnitt.zip.b64.txt") and sha["mitschnitt.zip.b64.txt"] != mitschnitt_stand:
+            try:   # MTG-07: Rekorder-App mitliefern; Fehler hier halten das Update nicht an
+                _upd_status_setzen(phase="mitschnitt")
+                if mitschnitt_installieren(url, sha["mitschnitt.zip.b64.txt"], neu):
+                    mitschnitt_stand = sha["mitschnitt.zip.b64.txt"]
+            except Exception as e:
+                print("Mitschnitt nicht installiert:", str(e)[:300], file=sys.stderr)
+        neu_stand = {"version": ver, "zeit": time.time(), "dateien": sha, "capabilities": sha.get("capabilities.json"), "mitschnitt": mitschnitt_stand,
                      "faehigkeiten": stand.get("faehigkeiten"), "faehigkeiten_hash": stand.get("faehigkeiten_hash"), "faehigkeiten_am": stand.get("faehigkeiten_am")}
         if cap:
             neu_stand.update(faehigkeiten=caps_neu, faehigkeiten_hash=_caps_hash(caps_neu), faehigkeiten_am=time.time())
@@ -5699,6 +5816,11 @@ Wird Schritt 2 trotzdem mit einer neueren Live-Version abgelehnt, sende Schritt 
             faehigkeiten_zeitplan_einrichten()
         except Exception as e:
             print("Zeitplan Fähigkeiten nicht eingerichtet:", e, file=sys.stderr)
+        try:   # MTG-06: Hinweis zum Meetingstart + lokale Mitschnitte abholen – nur wenn der Rekorder installiert ist
+            if os.path.isdir(MITSCHNITT_APP):
+                meeting_lokal_zeitplan_einrichten()
+        except Exception as e:
+            print("Zeitplan Meeting-Mitschnitte nicht eingerichtet:", e, file=sys.stderr)
     except Exception as e:
         _upd_status_setzen(laeuft=False, phase="fehler", fehler=str(e)[:400])
 
@@ -5819,6 +5941,30 @@ def router_selbsttest():
 BESTAND_DATEI = os.path.join(os.path.dirname(JOBS), "bestand.json")
 BESTAND_MAX_ALTER = 24 * 3600
 EIGENE_SERVER = ("inbox-werkbank",)   # gehört zu Laniakea, kommt immer aus dem Release
+PFLICHT_SERVER = ("Gmail", "Slack", "Atlassian MCP", "HubSpot")   # QUE-15: Seiten-Namen; ohne sie liest die Inbox nichts – nie ausschaltbar
+
+
+def konnektoren_aus():
+    """QUE-15: Konnektoren aus Claude, die der Nutzer in Laniakea ausgeschaltet hat (config.json → konnektoren_aus, Seiten-Namen wie „Google Drive“ oder „host:goldfish“)."""
+    try:
+        k = json.load(open(KONFIG_DATEI, encoding="utf-8"))
+    except Exception:
+        k = {}
+    return {n for n in (k.get("konnektoren_aus") or []) if n not in PFLICHT_SERVER}
+
+
+def _konnektoren_aus_setzen(namen):
+    try:
+        k = json.load(open(KONFIG_DATEI, encoding="utf-8"))
+    except Exception:
+        k = {}
+    k["konnektoren_aus"] = sorted({str(n)[:120] for n in (namen or []) if n and str(n) not in PFLICHT_SERVER})
+    os.makedirs(os.path.dirname(KONFIG_DATEI), exist_ok=True)
+    tmp = KONFIG_DATEI + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(k, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, KONFIG_DATEI)
+    return k["konnektoren_aus"]
 PRIVAT_SERVER = ("loxone", "hp-werkbank")   # QUE-14: private lokale Server nie in die Fähigkeiten der Seite (Business)
 
 
@@ -5957,15 +6103,30 @@ def faehigkeiten_zusammensetzen(basis, bestand):
     alt = {s.get("server"): s for s in (caps.get("mcp") or {}).get("servers", [])}
     servers = [alt[n] for n in alt if n in ("host:" + x for x in EIGENE_SERVER)]
     hat = set(s["server"] for s in servers)
+    aus = konnektoren_aus()
     for k in (bestand or {}).get("konnektoren", []):
         if not k.get("seite") or k["seite"] in hat or k["status"] != "connected" or not k.get("werkzeuge"):
             continue
-        if k.get("name") in PRIVAT_SERVER:   # QUE-14 (Stefan 09.12.: Loxone raus aus Business)
+        if k.get("name") in PRIVAT_SERVER or k["seite"] in aus:   # QUE-14 (Loxone raus aus Business), QUE-15 (vom Nutzer ausgeschaltet)
             continue
         wz = sorted(set(k["werkzeuge"]) | set((alt.get(k["seite"]) or {}).get("tools") or []))
         servers.append({"server": k["seite"], "tools": wz})
         hat.add(k["seite"])
     caps.setdefault("mcp", {})["servers"] = servers
+    return _caps_kappen(caps, alt)
+
+
+CAPS_MAX_TOOLS = 128   # Claude lehnt eine Seite ab, die für einen Konnektor mehr Werkzeuge deklariert (QUE-01)
+
+
+def _caps_kappen(caps, vorher=None):
+    """Höchstens CAPS_MAX_TOOLS Werkzeuge je Konnektor. Bleiben dürfen zuerst die, die die Seite schon hatte, dann alphabetisch."""
+    vorher = vorher or {}
+    for srv in (caps.get("mcp") or {}).get("servers", []):
+        tools = srv.get("tools") or []
+        if len(tools) > CAPS_MAX_TOOLS:
+            alt = set((vorher.get(srv.get("server")) or {}).get("tools") or [])
+            srv["tools"] = sorted(sorted(tools, key=lambda t: (t not in alt, t))[:CAPS_MAX_TOOLS])
     return caps
 
 
@@ -5985,15 +6146,21 @@ def bestand_lesen(args):
                 break
     in_seite = {s.get("server") for s in (gesetzt.get("mcp") or {}).get("servers", [])}
     fehlt = [k["anzeige"] for k in b["konnektoren"] if k.get("seite") and k["status"] == "connected" and k.get("werkzeuge")
-             and k["seite"] not in in_seite and k["name"] not in EIGENE_SERVER and k["name"] not in PRIVAT_SERVER]
+             and k["seite"] not in in_seite and k["name"] not in EIGENE_SERVER and k["name"] not in PRIVAT_SERVER
+             and k["seite"] not in konnektoren_aus()]
     if not gesetzt:
         fehlt = []   # Stand der Seite unbekannt (noch nie über den Release-Kanal gesetzt) → seite_bekannt=false
     aus = {k: v for k, v in b.items() if not k.startswith("_")}
-    return {**aus, "fehlt_in_seite": fehlt, "seite_gesetzt_am": stand.get("faehigkeiten_am"), "seite_bekannt": bool(gesetzt)}
+    return {**aus, "fehlt_in_seite": fehlt, "seite_gesetzt_am": stand.get("faehigkeiten_am"), "seite_bekannt": bool(gesetzt),
+            "in_seite": sorted(x for x in in_seite if x), "aus": sorted(konnektoren_aus()), "pflicht": list(PFLICHT_SERVER),
+            "privat": list(PRIVAT_SERVER), "eigene": list(EIGENE_SERVER)}
 
 
 def faehigkeiten_abgleichen(args):
-    """Bestand neu holen und die Inbox mit den zusammengesetzten Fähigkeiten neu veröffentlichen (über das Update)."""
+    """Bestand neu holen und die Inbox mit den zusammengesetzten Fähigkeiten neu veröffentlichen (über das Update).
+    QUE-15: konnektoren_aus (Liste) setzt vorher, welche Claude-Konnektoren Laniakea nicht nutzen soll."""
+    if isinstance((args or {}).get("konnektoren_aus"), list):
+        _konnektoren_aus_setzen(args["konnektoren_aus"])
     bestand_holen(True)
     return update_holen({"erzwingen": True})
 
@@ -6078,8 +6245,8 @@ TOOLS.extend([
      "inputSchema": {"type": "object", "properties": {"schemas": {"type": "object"}}, "required": ["schemas"]},
      "annotations": {"readOnlyHint": False, "destructiveHint": False}},
     {"name": "faehigkeiten_abgleichen",
-     "description": "Nimmt alle verbundenen Konnektoren des Nutzers in die Fähigkeiten der Inbox-Seite auf und veröffentlicht die eigene Inbox neu (wie „Update holen“). Danach Seite neu laden.",
-     "inputSchema": {"type": "object", "properties": {}},
+     "description": "Optional konnektoren_aus: Liste der Seiten-Namen der Konnektoren (z. B. Google Drive), die Laniakea nicht nutzen soll. Nimmt alle verbundenen Konnektoren des Nutzers in die Fähigkeiten der Inbox-Seite auf und veröffentlicht die eigene Inbox neu (wie „Update holen“). Danach Seite neu laden.",
+     "inputSchema": {"type": "object", "properties": {"konnektoren_aus": {"type": "array", "items": {"type": "string"}}}},
      "annotations": {"readOnlyHint": False, "destructiveHint": False}},
 ])
 
@@ -7418,7 +7585,14 @@ def host_neustart(erzwingen=False):
     if offen and not erzwingen:
         return {"neu_gestartet": False, "grund": "Auf der Seite ist seit " + time.strftime("%H:%M", time.localtime(am)) + " eine Eingabe offen. Erst speichern oder schließen, dann erneut (oder --erzwingen)."}
     host_einrichten(laden=True)
-    return {"neu_gestartet": True}
+    import socket
+    for _ in range(30):   # BRU-08: erst „neu gestartet“ melden, wenn der Host wirklich lauscht
+        try:
+            socket.create_connection(("127.0.0.1", HOST_PORT), 0.5).close()
+            return {"neu_gestartet": True}
+        except OSError:
+            time.sleep(0.5)
+    return {"neu_gestartet": False, "grund": f"Der Host lauscht nach 15 s nicht auf Port {HOST_PORT} (host.log prüfen)."}
 
 
 def host_einrichten(laden=True):
@@ -7435,8 +7609,19 @@ def host_einrichten(laden=True):
         plistlib.dump(d, f)
     if laden:
         uid = str(os.getuid())
-        subprocess.run(["launchctl", "bootout", f"gui/{uid}/{HOST_LABEL}"], capture_output=True)
-        subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", p], capture_output=True)
+        ziel = f"gui/{uid}/{HOST_LABEL}"
+        subprocess.run(["launchctl", "bootout", ziel], capture_output=True)
+        # BRU-08: bootout arbeitet nachlaufend – sofortiges bootstrap scheiterte still (Dienst blieb aus, 09.12. 17:04–17:12).
+        # Erst warten, bis der Dienst wirklich weg ist, dann laden und bis zu 3× wiederholen, bis er geladen ist.
+        for _ in range(40):
+            if subprocess.run(["launchctl", "print", ziel], capture_output=True).returncode != 0:
+                break
+            time.sleep(0.25)
+        for _ in range(3):
+            subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", p], capture_output=True)
+            if subprocess.run(["launchctl", "print", ziel], capture_output=True).returncode == 0:
+                break
+            time.sleep(1)
     return p
 
 
@@ -8933,6 +9118,418 @@ GEM_FN = {"gemini_status": gemini_status, "gemini_schritt": gemini_schritt, "gem
           "hub_trennen": hub_trennen}
 
 
+# ---------------------------------------------------------------- (K) Lokale Meeting-Mitschnitte (MTG-01–06, OP-59)
+# Eigener kleiner Rekorder „Laniakea Mitschnitt.app“ (Quelle agenten-inbox/mitschnitt/, Swift): nimmt eigenes Mikrofon und
+# Systemton (die anderen) getrennt auf, verschriftet mit Parakeet v3 und trennt die anderen nach Stimme (FluidAudio,
+# Apache-2.0) – alles auf dem Mac, Ton danach gelöscht. Kein Konto, kein Kalender-Connect: die Termine kommen aus Laniakea.
+# Dieser Lauf (launchd de.agenten-inbox.meeting-lokal, jede Minute, auch wenn Laniakea zu ist):
+#   1. zeigt zum Start eines Meetings mit anderen Teilnehmenden den Hinweis „Mitschnitt starten?“ (ohne Klick keine Aufnahme)
+#   2. holt fertige Ergebnisse (~/.agenten-inbox/mitschnitte/*/ergebnis.json) ans Meeting-Dokument (notizen_quelle "Lokal")
+#   3. startet im Hintergrund einen Claude-Lauf: Sprecher → Namen, Zusammenfassung, Action Items, Aufgaben (INB-15)
+MITSCHNITT_APP = os.environ.get("MITSCHNITT_APP") or os.path.expanduser("~/Applications/Laniakea Mitschnitt.app")
+MITSCHNITT_BASIS = os.path.join(os.path.dirname(JOBS), "mitschnitte")
+MTG_LOKAL_LABEL = "de.agenten-inbox.meeting-lokal"
+MTG_LOKAL_STAND = os.path.join(os.path.dirname(JOBS), "meeting-lokal.json")
+MTG_NOTIZ_PROMPT = """Hintergrund-Lauf ohne Rückfragen: Lokales Meeting-Transkript auswerten (MTG-03/06).
+Das Meeting-Dokument {pfad} („{titel}“, {start}) hat seit eben ein Transkript aus dem lokalen Mitschnitt (notizen_quelle "Lokal").
+1. Lies es: python3 ~/.agenten-inbox/inbox_werkbank.py --db get {pfad}
+   Zeilen „Ich:“ sind der Laniakea-Nutzer selbst (eigene Mikrofon-Spur). Namen vor dem Doppelpunkt hat das Stimmprofil sicher erkannt (MTG-11).
+   „Unbekannt 1/2/…“ sind Stimmen ohne Profil: die ordnet der Nutzer nach dem Meeting selbst zu. Schreib in alle Texte weiter
+   „Unbekannt N“ (wird nach seiner Zuordnung automatisch ersetzt) und gib nur einen Vorschlag ab, wenn das Transkript ihn trägt
+   (Anrede, Vorstellung, Rolle, Thema) – nie raten.
+   Hat das Dokument `meine_notizen` (eigene Notizen des Nutzers aus dem Meeting), nimm sie mit auf: sie gehen bei Entscheidungen und Aufgaben vor.
+2. Schreib per `python3 ~/.agenten-inbox/inbox_werkbank.py --db update {pfad}` (JSON auf stdin) genau diese Felder:
+   stimmen_vorschlag (Objekt {{"Unbekannt 1": "Name genau wie in teilnehmer"}}, nur belegte), notizen_zusammenfassung (Markdown: Ergebnis,
+   Entscheidungen, offene Punkte; Sprache wie im Meeting), notizen_action_items (Markdown-Checkliste
+   „- [ ] Wer: Was (bis wann)“, leer wenn keine), notizen_am (ISO jetzt).
+   Transkript, notizen_quelle und andere Felder nicht anfassen. Ist das Transkript leer oder unverständlich: nur notizen_zusammenfassung = „Aufnahme ohne verwertbaren Inhalt.“
+3. Danach Abschnitt 4b aus ~/.claude/scheduled-tasks/meeting-vorbereitung-morgens/SKILL.md für genau dieses Meeting ausführen (Action Items → Aufgaben, dedupe, aufgaben_uebernommen_am), Datenzugriff über --db wie oben.
+Nichts senden, keine Entwürfe an Dritte, kein anderes Meeting anfassen. Ergebnis: eine Zeile."""
+
+
+def _mtg_zeit(s):
+    import datetime
+    try:
+        return datetime.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return None
+
+
+def _jetzt_iso():
+    s = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    return s[:-2] + ":" + s[-2:]
+
+
+def mitschnitt_laeuft():
+    try:
+        j = json.load(open(os.path.join(MITSCHNITT_BASIS, "laeuft.json"), encoding="utf-8"))
+        os.kill(int(j.get("pid")), 0)
+        return j
+    except Exception:
+        return None
+
+
+def _mtg_hinweis_faellig(meetings, jetzt, gezeigt):
+    """Meetings, die gerade beginnen (−3 bis +1 Min.), mit anderen Teilnehmenden, nicht abgesagt, noch ohne Hinweis."""
+    faellig = []
+    for m in meetings:
+        d = m.get("daten") or m
+        start = _mtg_zeit(d.get("start") or "")
+        if not start or "T" not in str(d.get("start")) or not (start - 60 <= jetzt <= start + 180):
+            continue
+        tn = d.get("teilnehmer") or []
+        ich = next((p for p in tn if p.get("ich")), {})
+        if ich.get("status") == "declined" or not any(not p.get("ich") for p in tn):
+            continue
+        if str(d.get("status") or "") in ("abgesagt", "geloescht") or m.get("id") in gezeigt:
+            continue
+        faellig.append((m.get("id"), d, ich.get("name") or ""))
+    return faellig
+
+
+def mitschnitt_starten(args):
+    """MTG-10: Aufnahme von Hand aus dem Meeting starten (Knopf „Aufnehmen“, nur nach Klick). Öffnet den Rekorder
+    sofort im Aufnahme-Modus mit Fenster; läuft schon eine Aufnahme, kommt nur deren Stand zurück."""
+    mid = str((args or {}).get("meeting_id") or "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,120}", mid):
+        return {"ok": False, "fehler": "Meeting fehlt."}
+    if not os.path.isdir(MITSCHNITT_APP):
+        return {"ok": False, "fehler": "Der Rekorder ist noch nicht installiert (kommt mit dem nächsten Update)."}
+    l = mitschnitt_laeuft()
+    if l:
+        return {"ok": False, "laeuft": True, "titel": l.get("titel") or "", "fehler": "Es läuft schon eine Aufnahme: " + (l.get("titel") or "") + "."}
+    d = {}
+    if idb_aktiv():
+        try:
+            d = ((idb_lesen({"art": "get", "pfad": "threads/" + mid}) or {}).get("dok") or {}).get("daten") or {}
+        except Exception:
+            d = {}
+    ich = next((p.get("name") or "" for p in (d.get("teilnehmer") or []) if p.get("ich")), "") or NAME
+    subprocess.Popen(["open", "-n", "-a", MITSCHNITT_APP, "--args", "aufnehmen", "--id", mid,
+                      "--titel", (d.get("titel") or "Meeting")[:120], "--ende", d.get("ende") or "", "--ich", ich])
+    return {"ok": True, "meeting_id": mid}
+
+
+def mitschnitt_status(args=None):
+    """MTG-10: läuft gerade eine Aufnahme (und zu welchem Meeting)? Nur lesend."""
+    l = mitschnitt_laeuft()
+    return {"app": os.path.isdir(MITSCHNITT_APP), "laeuft": bool(l), "titel": (l or {}).get("titel") or "", "start": (l or {}).get("start") or ""}
+
+
+# Stimmprofile (MTG-11): je Person ein gemittelter Stimm-Fingerabdruck, nur lokal. Der Rekorder liest profile.json und
+# benennt bekannte Stimmen selbst; unbekannte heißen „Unbekannt N“, ihre Fingerabdrücke warten in offen.json, bis der
+# Nutzer sie am Meeting einer Person zuordnet (Feld stimmen_zuordnung). Einziger Schreiber der Profile ist die Brücke.
+STIMMEN_DIR = os.path.join(os.path.dirname(JOBS), "stimmen")
+STIMMEN_PROFILE = os.path.join(STIMMEN_DIR, "profile.json")
+STIMMEN_OFFEN = os.path.join(STIMMEN_DIR, "offen.json")
+STIMMEN_MAX_GEWICHT = 20   # neue Meetings zählen mit mindestens 1/20 – das Profil folgt langsam Mikrofon- und Raumwechseln
+
+
+def _stimmen_json(pfad, leer):
+    try:
+        return json.load(open(pfad, encoding="utf-8"))
+    except Exception:
+        return leer
+
+
+def _stimmen_speichern(pfad, d):
+    os.makedirs(STIMMEN_DIR, exist_ok=True)
+    tmp = pfad + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, pfad)
+
+
+def _stimme_norm(v):
+    n = sum(x * x for x in v) ** 0.5
+    return [x / n for x in v] if n else list(v)
+
+
+def stimme_lernen(name, emb):
+    """Fingerabdruck einer Person hinzunehmen (neu anlegen oder gleitend mitteln)."""
+    name = str(name or "").strip()[:80]
+    if not name or not emb or name == "Ich" or re.fullmatch(r"Unbekannt \d+", name):
+        return False
+    d = _stimmen_json(STIMMEN_PROFILE, {"profile": []})
+    emb = _stimme_norm([float(x) for x in emb])
+    p = next((x for x in d["profile"] if x.get("name") == name and len(x.get("emb") or []) == len(emb)), None)
+    if p:
+        n = min(int(p.get("n") or 1), STIMMEN_MAX_GEWICHT)
+        p["emb"] = _stimme_norm([(a * n + b) / (n + 1) for a, b in zip(p["emb"], emb)])
+        p["n"] = int(p.get("n") or 1) + 1
+    else:
+        d["profile"].append(p := {"name": name, "emb": emb, "n": 1})
+    p["aktualisiert"] = _jetzt_iso()
+    _stimmen_speichern(STIMMEN_PROFILE, d)
+    return True
+
+
+def _stimmen_ersetzen(text, ersetz):
+    for sid, name in ersetz.items():
+        text = re.sub(r"(?<![\w-])" + re.escape(sid) + r"(?!\d)", name, text)
+    return text
+
+
+def stimmen_aus_ergebnis(e):
+    """Beim Abholen: erkannte Stimmen nachlernen, unbekannte für die Zuordnung vormerken → (stimmen_offen, {id: emb})."""
+    offen, emb = [], {}
+    for s in e.get("sprecher") or []:
+        if not s.get("embedding") or s.get("id") == "Ich":
+            continue
+        if s.get("sicher"):
+            stimme_lernen(s["id"], s["embedding"])
+            continue
+        bsp = [a.get("text") or "" for a in e.get("aeusserungen") or [] if a.get("sprecher") == s["id"]]
+        bsp = sorted(bsp, key=len, reverse=True)[:2]
+        offen.append({"id": s["id"], "sekunden": round(s.get("sekunden") or 0), "beispiel": cut_(" … ".join(bsp), 240),
+                      "vorschlag": (s.get("bester") or "") if (s.get("aehnlichkeit") or 0) >= 0.45 else ""})
+        emb[s["id"]] = s["embedding"]
+    return offen, emb
+
+
+def stimmen_abgleich():
+    """Jede Minute: Zuordnungen, die der Nutzer am Meeting gewählt hat (stimmen_zuordnung), übernehmen – Profil lernen,
+    „Unbekannt N“ in Transkript, Notizen und den Aufgaben aus dem Meeting durch den Namen ersetzen."""
+    offen = _stimmen_json(STIMMEN_OFFEN, {})
+    if not offen:
+        return 0
+    n, geaendert = 0, False
+    for pfad in list(offen):
+        x = offen[pfad]
+        try:
+            d = ((idb_lesen({"art": "get", "pfad": pfad}) or {}).get("dok") or {}).get("daten")
+        except Exception:
+            continue
+        if not d:
+            offen.pop(pfad); geaendert = True
+            continue
+        z = d.get("stimmen_zuordnung") or {}
+        if not isinstance(z, dict) or not z:
+            if (_mtg_zeit(x.get("am")) or 0) < time.time() - 30 * 86400:   # nach 30 Tagen ohne Antwort verwerfen
+                offen.pop(pfad); geaendert = True
+            continue
+        ersetz = {}
+        for sid, name in z.items():
+            name = str(name or "").strip()[:80]
+            e = (x.get("emb") or {}).pop(sid, None)
+            if name and e and stimme_lernen(name, e):
+                ersetz[sid] = name
+                n += 1
+        upd = {"stimmen_offen": [o for o in d.get("stimmen_offen") or [] if o.get("id") not in z], "stimmen_zuordnung": {}}
+        if ersetz:
+            for feld in ("transkript", "notizen_zusammenfassung", "notizen_action_items"):
+                if d.get(feld):
+                    upd[feld] = _stimmen_ersetzen(d[feld], ersetz)
+            upd["transkript_sprecher"] = [ersetz.get(i, i) for i in d.get("transkript_sprecher") or []]
+            upd["verlauf"] = (d.get("verlauf") or []) + [{"am": _jetzt_iso(), "wer": "Lauf",
+                              "was": "Stimmen zugeordnet: " + ", ".join(f"{k} = {v}" for k, v in ersetz.items())}]
+        schreib = [{"op": "update", "pfad": pfad, "daten": upd}]
+        if ersetz:
+            for tid in d.get("aufgaben_ids") or []:
+                try:
+                    t = ((idb_lesen({"art": "get", "pfad": "threads/" + tid}) or {}).get("dok") or {}).get("daten") or {}
+                except Exception:
+                    continue
+                tu = {k: _stimmen_ersetzen(t[k], ersetz) for k in ("titel", "zusammenfassung", "naechster_schritt", "person")
+                      if isinstance(t.get(k), str) and _stimmen_ersetzen(t[k], ersetz) != t[k]}
+                if tu:
+                    schreib.append({"op": "update", "pfad": "threads/" + tid, "daten": tu})
+        idb_schreiben(schreib)
+        if not x.get("emb"):
+            offen.pop(pfad)
+        geaendert = True
+    if geaendert:
+        _stimmen_speichern(STIMMEN_OFFEN, offen)
+    return n
+
+
+def meeting_lokal_abgleich(args=None):
+    """Hinweis zum Meetingstart + fertige Mitschnitte → Meeting-Dokument → Claude-Lauf. Idempotent (meeting-lokal.json)."""
+    args = args or {}
+    if not idb_aktiv():
+        return {"aktiv": False, "grund": "Kern-Speicher aus (config speicher ≠ kern)"}
+    try:
+        stand = json.load(open(MTG_LOKAL_STAND, encoding="utf-8"))
+    except Exception:
+        stand = {}
+    stand.setdefault("hinweise", {})
+    stand.setdefault("ergebnisse", {})
+    erg = {"aktiv": True, "hinweis": [], "neu": [], "fehler": []}
+    jetzt = time.time()
+    meetings = None
+
+    # 1. Hinweis zum Meetingstart
+    app_da = os.path.isdir(MITSCHNITT_APP)
+    if app_da and not args.get("ohne_hinweis") and KONFIG.get("mitschnitt_hinweis") is not False and not mitschnitt_laeuft():
+        try:
+            meetings = idb_lesen({"art": "list", "sammlung": "threads", "wo": {"art": ["meeting"]}}).get("docs") or []
+            for mid, d, ich in _mtg_hinweis_faellig(meetings, jetzt, stand["hinweise"])[:1]:
+                subprocess.Popen(["open", "-n", "-g", "-a", MITSCHNITT_APP, "--args", "hinweis", "--id", mid,
+                                  "--titel", (d.get("titel") or "Meeting")[:120], "--ende", d.get("ende") or "", "--ich", ich])
+                stand["hinweise"][mid] = _jetzt_iso()
+                erg["hinweis"].append(mid)
+        except Exception as e:
+            erg["fehler"].append("Hinweis: " + str(e)[:200])
+
+    # 2. fertige Ergebnisse abholen
+    try:
+        ordner = sorted(os.listdir(MITSCHNITT_BASIS)) if os.path.isdir(MITSCHNITT_BASIS) else []
+    except OSError:
+        ordner = []
+    for name in ordner:
+        o = os.path.join(MITSCHNITT_BASIS, name)
+        ep = os.path.join(o, "ergebnis.json")
+        if not os.path.isdir(o):
+            continue
+        alter = jetzt - os.path.getmtime(o)
+        if not os.path.exists(ep):
+            if alter > 86400:   # MTG-02: liegengebliebener Ton (Verarbeitung gescheitert) nach 24 h weg
+                for f in os.listdir(o):
+                    if f.endswith(".caf"):
+                        try:
+                            os.remove(os.path.join(o, f))
+                        except OSError:
+                            pass
+            continue
+        if name in stand["ergebnisse"]:
+            if alter > 7 * 86400:
+                import shutil
+                shutil.rmtree(o, ignore_errors=True)
+            continue
+        try:
+            e = json.load(open(ep, encoding="utf-8"))
+            text = open(os.path.join(o, "transkript.md"), encoding="utf-8").read().strip()
+        except Exception as ex:
+            erg["fehler"].append(name + ": " + str(ex)[:200])
+            continue
+        sprecher = [s.get("id") for s in e.get("sprecher") or []]
+        felder = {"transkript": text[:60000], "transkript_sprecher": sprecher, "notizen_quelle": "Lokal",
+                  "notizen_am": _jetzt_iso(), "notizen_lokal_id": name, "transkript_live": ""}
+        try:   # Stimmprofile (MTG-11)
+            st_offen, st_emb = stimmen_aus_ergebnis(e)
+        except Exception as ex:
+            st_offen, st_emb = [], {}
+            erg["fehler"].append(name + " Stimmen: " + str(ex)[:200])
+        if st_offen:
+            felder["stimmen_offen"], felder["stimmen_zuordnung"] = st_offen, {}
+        try:   # Notizen aus dem Rekorder-Fenster (MTG-09)
+            notiz = open(os.path.join(o, "notizen.md"), encoding="utf-8").read().strip()
+        except Exception:
+            notiz = ""
+        mid = e.get("meeting_id") or ""
+        d = None
+        if mid:
+            try:
+                d = (idb_lesen({"art": "get", "pfad": "threads/" + mid}).get("dok") or {})
+                d = d.get("daten") or d
+            except Exception:
+                d = None
+        if d:
+            pfad = "threads/" + mid
+            if d.get("notizen_zusammenfassung") and d.get("notizen_quelle") != "Lokal":
+                felder.pop("notizen_quelle")   # vorhandene Notizen (Gemini o. ä.) nicht überdecken
+            if notiz and not (d.get("meine_notizen") or "").strip():
+                felder["meine_notizen"] = notiz
+            idb_schreiben([{"op": "update", "pfad": pfad, "daten": felder}])
+        else:   # Mitschnitt ohne Termin → eigenes Meeting-Dokument, damit nichts verloren geht
+            pfad = "threads/meeting-lokal-" + re.sub(r"[^a-zA-Z0-9-]", "", name)[:60]
+            d = {"art": "meeting", "titel": e.get("titel") or "Mitschnitt ohne Termin", "start": e.get("start"),
+                 "ende": e.get("ende") or e.get("start"), "status": "offen", "teilnehmer": [], "letzte_aktivitaet": _jetzt_iso(),
+                 "dedupe_keys": ["mitschnitt:" + name],
+                 "verlauf": [{"am": _jetzt_iso(), "wer": "Lauf", "was": "Lokaler Mitschnitt ohne Kalendertermin angelegt"}], **felder}
+            if notiz:
+                d["meine_notizen"] = notiz
+            idb_schreiben([{"op": "set", "pfad": pfad, "daten": d}])
+        if st_emb:
+            o_st = _stimmen_json(STIMMEN_OFFEN, {})
+            o_st[pfad] = {"am": _jetzt_iso(), "emb": st_emb}
+            _stimmen_speichern(STIMMEN_OFFEN, o_st)
+        job = None
+        if text and not args.get("ohne_claude"):
+            try:
+                job = starten({"nachricht": MTG_NOTIZ_PROMPT.format(pfad=pfad, titel=d.get("titel") or "", start=d.get("start") or ""),
+                               "thread_id": pfad.split("/", 1)[1], "modus": "inbox"}).get("job_id")
+            except Exception as ex:
+                erg["fehler"].append(name + " Claude: " + str(ex)[:200])
+        stand["ergebnisse"][name] = {"pfad": pfad, "am": _jetzt_iso(), "job_id": job, "zeichen": len(text),
+                                     "sprecher": len(sprecher), "ohne_termin": not mid}
+        erg["neu"].append({"mitschnitt": name, "pfad": pfad, "job_id": job})
+
+    try:
+        erg["stimmen"] = stimmen_abgleich()
+    except Exception as ex:
+        erg["fehler"].append("Stimmen: " + str(ex)[:200])
+    stand["hinweise"] = {k: v for k, v in stand["hinweise"].items() if (_mtg_zeit(v) or 0) > jetzt - 3 * 86400}
+    stand["letzter_lauf"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    try:
+        json.dump(stand, open(MTG_LOKAL_STAND, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except OSError as ex:
+        erg["fehler"].append("Stand: " + str(ex))
+    return erg
+
+
+def mitschnitt_installieren(url, soll, ordner):
+    """MTG-07: holt die Rekorder-App aus dem Release (Zip als Base64-Text), prüft Prüfsumme und Signatur und legt sie nach
+    ~/Applications. Nur Apple-Chip, nicht während einer laufenden Aufnahme, nicht bei config "mitschnitt": false."""
+    import base64, platform, shutil, tempfile
+    if platform.machine() != "arm64" or KONFIG.get("mitschnitt") is False or mitschnitt_laeuft():
+        return False
+    _upd_lesen(url, ["mitschnitt.zip.b64.txt"], ordner)
+    quelle = os.path.join(ordner, "mitschnitt.zip.b64.txt")
+    if _sha(quelle) != soll:
+        raise RuntimeError("Prüfsumme der Rekorder-App passt nicht")
+    tmp = tempfile.mkdtemp(prefix="mitschnitt-")
+    try:
+        z = os.path.join(tmp, "m.zip")
+        with open(z, "wb") as f:
+            f.write(base64.b64decode(open(quelle, "rb").read()))
+        subprocess.run(["ditto", "-x", "-k", z, tmp], check=True, capture_output=True)
+        app = os.path.join(tmp, "Laniakea Mitschnitt.app")
+        r = subprocess.run(["codesign", "--verify", "--deep", "--strict", app], capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError("Signatur der Rekorder-App ungültig: " + (r.stderr or "")[:200])
+        subprocess.run(["xattr", "-dr", "com.apple.quarantine", app], capture_output=True)
+        ziel = MITSCHNITT_APP
+        os.makedirs(os.path.dirname(ziel), exist_ok=True)
+        alt = ziel + ".alt"
+        shutil.rmtree(alt, ignore_errors=True)
+        if os.path.exists(ziel):
+            os.rename(ziel, alt)
+        shutil.move(app, ziel)
+        shutil.rmtree(alt, ignore_errors=True)
+        # Modelle laden und für den Chip übersetzen (erstes Mal mehrere Minuten), damit das erste Meeting sofort läuft
+        subprocess.Popen(["open", "-g", "-n", "-a", ziel, "--args", "aufwaermen"])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return True
+
+
+def meeting_lokal_zeitplan_einrichten(home=None, laden=True):
+    """launchd-Job für meeting_lokal_abgleich (jede Minute, idempotent). Läuft auch ohne geöffnetes Laniakea."""
+    import plistlib
+    home = home or os.path.expanduser("~")
+    p = os.path.join(home, "Library/LaunchAgents", MTG_LOKAL_LABEL + ".plist")
+    log = os.path.join(home, ".agenten-inbox", "meeting-lokal.log")
+    d = {"Label": MTG_LOKAL_LABEL, "ProgramArguments": ["/usr/bin/python3", os.path.join(home, ".agenten-inbox", "inbox_werkbank.py"), "--meeting-lokal"],
+         "StartInterval": 60, "RunAtLoad": True, "AbandonProcessGroup": True, "StandardOutPath": log, "StandardErrorPath": log,
+         "EnvironmentVariables": {"PATH": os.path.join(home, ".local/bin") + ":/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"}}
+    if os.path.exists(p):
+        try:
+            if plistlib.load(open(p, "rb")) == d:
+                return p
+        except Exception:
+            pass
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "wb") as f:
+        plistlib.dump(d, f)
+    if laden:
+        uid = str(os.getuid())
+        subprocess.run(["launchctl", "bootout", f"gui/{uid}/{MTG_LOKAL_LABEL}"], capture_output=True)
+        subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", p], capture_output=True)
+    return p
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--db"]:
         try:
@@ -8978,6 +9575,15 @@ if __name__ == "__main__":
         sys.exit(0 if lokal_privacy_test() else 1)
     elif sys.argv[1:2] == ["--task"]:
         task_lauf(sys.argv[2] if len(sys.argv) > 2 else "")
+    elif sys.argv[1:2] == ["--meeting-lokal"]:
+        try:
+            r = meeting_lokal_abgleich({"ohne_claude": "--ohne-claude" in sys.argv, "ohne_hinweis": "--ohne-hinweis" in sys.argv})
+        except Exception as e:
+            r = {"fehler": [str(e)[:300]]}
+        if r.get("neu") or r.get("fehler") or r.get("hinweis"):
+            print(time.strftime("%Y-%m-%d %H:%M:%S"), json.dumps(r, ensure_ascii=False), flush=True)
+    elif sys.argv[1:2] == ["--meeting-lokal-einrichten"]:
+        print(meeting_lokal_zeitplan_einrichten())
     elif sys.argv[1:2] == ["--faehigkeiten-auto"]:
         print(time.strftime("%F %T"), json.dumps(faehigkeiten_auto(), ensure_ascii=False))
     elif sys.argv[1:2] == ["--update"]:

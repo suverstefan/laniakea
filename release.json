@@ -1,14 +1,15 @@
 {
- "version": "20261209-1637-v1",
+ "version": "20261210-1124-v1",
  "kanal": "extern",
  "ausgabe": "v1",
- "gebaut": "2026-12-09T16:37:39+0100",
- "notiz": "Erste Ausgabe für Externe",
+ "gebaut": "2026-12-10T11:24:56+0100",
+ "notiz": "Neue Startseite: Work that organizes itself; Rekorder, Meeting-Leiste, 128-Werkzeug-Fix",
  "dateien": {
   "huelle.html.txt": "9231822dad2e0465fa8376234dd72cae40afdfaa1cb41de0bed89d6bffa53914",
-  "app.js": "a3a212b72f100b125c00ac4d0754b1fc741c75bb826a05cdbd69fe075b91ef17",
-  "app.css": "811db4c070513ad1b69866ce728efad132f73e4be222f645b894be1fa5b70b31",
-  "bruecke.py.txt": "2a5ada5fa169e8b754f9d2f215b1bdafa8a747c14b4a09bc573ff37be9be90d2",
-  "capabilities.json": "763ecac13b011231814336616980303ec75260509b5b7cc9c36346befbea1b51"
+  "app.js": "c5c46982be9e43b65613cb2c8bd199f86d5f27b6c955f3877bd4597c0b451358",
+  "app.css": "87f03610da4ac0c66985b7e55b4a55c15dedb7276a38361fdda9d0a897979d59",
+  "bruecke.py.txt": "77d95b18cae5ec27dbe973b6af89dd93e659b04831643b9d63171d8f5a0c3cfc",
+  "capabilities.json": "ff31860bd5d2cfadb8530c8eea0b55f271318ae68d9ceba5b61654a7e5883c1b",
+  "mitschnitt.zip.b64.txt": "ae70fe67d74162e4a95431949a33add7536cb48a0005ffedd2579a544ff87e12"
  }
 }

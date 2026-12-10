@@ -1,5 +1,5 @@
-/* Agenten-Inbox 20261209-1637-v1 – gebaut aus src/, nicht von Hand ändern */
-var APP_VERSION="20261209-1637-v1";
+/* Agenten-Inbox 20261210-1124-v1 – gebaut aus src/, nicht von Hand ändern */
+var APP_VERSION="20261210-1124-v1";
 (function(){var b=document.getElementById("boot");if(b)b.remove();document.body.insertAdjacentHTML("afterbegin","<div class=\"app\">\n<aside class=\"gside\" id=\"gside\" aria-label=\"Navigation\">\n  <div class=\"gs-drag\" id=\"gs-drag\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Breite der Seitenleiste ändern\" title=\"Ziehen zum Ändern der Breite · Doppelklick setzt zurück\" tabindex=\"0\"></div>\n  <div class=\"gs-top\"><span class=\"brand\">Laniakea</span><span class=\"spacer\"></span><button class=\"btn quiet listbtn\" id=\"gs-close\" aria-label=\"Seitenleiste schließen\" style=\"padding:3px 8px\">✕</button></div>\n  <div class=\"gs-search\">\n    <div class=\"psearch\" id=\"ps-side\"><span class=\"pchip\" id=\"tperson-chip\" hidden></span><input type=\"search\" id=\"tq\" placeholder=\"Person oder Thema suchen …\" autocomplete=\"off\" aria-label=\"Person oder Thema suchen\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"pd-side\"><div class=\"pdrop\" id=\"pd-side\" role=\"listbox\" hidden></div></div>\n    <div class=\"psearch\" id=\"cq-wrap\" hidden><input type=\"search\" id=\"cq\" placeholder=\"Thread suchen …\" autocomplete=\"off\" aria-label=\"Chat-Thread suchen\"></div>\n  </div>\n  <nav class=\"gs-feat\" aria-label=\"Funktionen\">\n    <button type=\"button\" id=\"gs-new\" title=\"Neuer Thread – Cursor steht direkt im Eingabefeld\"><span class=\"ic\">＋</span><span>Neu</span></button>\n    <button type=\"button\" id=\"nav-dash\" aria-current=\"false\"><span class=\"ic\">▦</span><span>Dashboard</span></button>\n    <button type=\"button\" id=\"nav-meet\" aria-current=\"false\"><span class=\"ic\">◷</span><span>Meetings</span><span class=\"cnt\" id=\"n-meet\">0</span></button>\n    <button type=\"button\" id=\"nav-ap\" aria-current=\"false\"><span class=\"ic\">◎</span><span>Auto-Mode</span><span class=\"cnt\" id=\"n-ap\">0</span></button>\n    <button type=\"button\" id=\"nav-auto\" aria-current=\"false\"><span class=\"ic\">⟳</span><span>Automations</span><span class=\"cnt\" id=\"n-auto\">0</span></button>\n  </nav>\n  <div class=\"gs-switch nav\" role=\"tablist\" aria-label=\"Bereich\">\n    <button id=\"nav-inbox\" aria-current=\"true\">Inbox <span class=\"cnt\" id=\"n-inbox\">0</span></button>\n    <button id=\"nav-claude\" aria-current=\"false\">Chat <span class=\"cnt\" id=\"n-claude\"></span></button>\n  </div>\n  <div class=\"gs-mod\" id=\"chat-mod\" hidden></div>\n  <div class=\"gs-list\" id=\"gs-inbox\">\n    <div class=\"tlh\">\n      <div class=\"r\" hidden><button class=\"btn quiet\" id=\"tl-back\">← Übersicht</button><button class=\"btn quiet\" id=\"tl-new\">+ Neu</button><button class=\"btn quiet\" id=\"tl-close\">✕</button></div>\n      <div class=\"mtabs\" id=\"ttabs\" role=\"tablist\"></div>\n    </div>\n    <div class=\"tlb\" id=\"tl-rows\"></div>\n  </div>\n  <div class=\"gs-list\" id=\"gs-claude\" hidden>\n    <div class=\"tlh\">\n      <div class=\"r gs-h\"><b id=\"cl-titel\">Claude-Threads</b><span class=\"spacer\"></span><button class=\"btn quiet\" id=\"cl-reload\" style=\"padding:2px 8px\" title=\"Liste neu laden\">↻</button></div>\n      <div class=\"mtabs\" id=\"cl-tabs\" role=\"tablist\"></div>\n    </div>\n    <div class=\"tlb\" id=\"cl-rows\"></div>\n  </div>\n  <div class=\"gs-foot\">\n    <div id=\"mod-sw\" class=\"modswrow\"></div>\n    <div id=\"upd-chip\" class=\"upd-chip\" hidden></div>\n    <div class=\"r\"><span id=\"pv-sw\"></span><span class=\"spacer\"></span><button class=\"btn quiet setbtn\" id=\"btn-settings\" aria-label=\"Einstellungen\" title=\"Einstellungen\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg><span>Einstellungen</span><span class=\"setdot\" id=\"set-dot\" hidden></span></button></div>\n  </div>\n</aside>\n<div class=\"wrap\">\n  <header class=\"top mtop\"><button class=\"btn quiet\" id=\"gs-open\" aria-label=\"Seitenleiste öffnen\">☰</button><span class=\"brand\">Laniakea</span><span id=\"pv-sw-m\"></span></header>\n\n  <section id=\"v-inbox\">\n    <div class=\"ibar\">\n      <div class=\"sub\" id=\"subtabs\" role=\"tablist\"></div>\n      <span class=\"spacer\"></span>\n      <button class=\"btn\" id=\"btn-new\" type=\"button\">+ Neuer Thread</button>\n      <div class=\"psearch\" id=\"ps-main\"><span class=\"pchip\" id=\"person-chip\" hidden></span><input type=\"search\" id=\"q\" placeholder=\"Person oder Thema suchen ( / )\" autocomplete=\"off\" aria-label=\"Person oder Thema suchen\" role=\"combobox\" aria-expanded=\"false\" aria-controls=\"pd-main\"><div class=\"pdrop\" id=\"pd-main\" role=\"listbox\" hidden></div></div>\n      <select id=\"src\" aria-label=\"Nach Quelle filtern\"><option value=\"\">Alle Quellen</option></select>\n      <select id=\"grp\" aria-label=\"Gruppieren\"><option value=\"prio\">Nach Score</option><option value=\"status\">Nach Status</option></select>\n    </div>\n    <p class=\"note keys\" style=\"margin:8px 2px 0\">Tastatur: <b>j</b>/<b>k</b> wechseln · <b>Enter</b> öffnen · <b>e</b> erledigt · <b>w</b> wartet · <b>r</b> Wiedervorlage · <b>u</b> Update · <b>/</b> suchen</p>\n    <div class=\"list\" id=\"list\" style=\"margin-top:12px\"><div class=\"empty\">Threads werden geladen …</div></div>\n  </section>\n\n  <section id=\"v-meet\" hidden></section>\n  <section id=\"v-privat\" hidden></section>\n  <section id=\"v-set\" hidden><div class=\"setwrap\"><nav class=\"setnav\" id=\"set-nav\" aria-label=\"Einstellungen\"></nav><div class=\"setbody\" id=\"set-body\"></div></div></section>\n  <section id=\"v-auto\" hidden></section>\n  <section id=\"v-ap\" hidden></section>\n  <section id=\"v-dash\" hidden></section>\n  <section id=\"v-claude\" hidden>\n    <div class=\"cview\" id=\"cview\">\n      <section class=\"pane l\" aria-label=\"Claude-Verlauf\">\n        <div class=\"ph\" id=\"c-head\"></div>\n        <div class=\"pb\" id=\"c-body\"></div>\n        <form class=\"cbox\" id=\"c-form\">\n          <textarea id=\"c-in\" rows=\"2\" placeholder=\"Antwort an Claude in diesem Thread …\" aria-label=\"Nachricht an Claude\"></textarea>\n          <div class=\"cb\"><span class=\"note\" id=\"c-st\" style=\"font-size:var(--fs-md)\"></span><span class=\"spacer\"></span><button type=\"button\" class=\"btn quiet\" id=\"c-stop\" hidden>Stopp</button><button type=\"submit\" class=\"roundsend\" id=\"c-send\" aria-label=\"An Claude senden\">↑</button></div>\n        </form>\n      </section>\n      <section class=\"pane r cres\" aria-label=\"Ergebnisse und Vorschau\">\n        <div class=\"ph\" id=\"cr-head\"></div>\n        <div class=\"pb\" id=\"cr-body\"></div>\n      </section>\n    </div>\n  </section>\n\n  <section id=\"v-thread\" hidden>\n    <div class=\"tview\" id=\"tview\">\n      <div class=\"tmainc\">\n        <div class=\"tnav\" id=\"t-nav\"></div>\n        <div class=\"thead\" id=\"t-head\"></div>\n        <div class=\"ptog\" role=\"tablist\"><button id=\"tog-l\" aria-current=\"true\">Claude</button><button id=\"tog-r\" aria-current=\"false\">Nachrichten</button></div>\n        <div class=\"panes show-l\" id=\"panes\">\n          <section class=\"pane l\" aria-label=\"Claude-Thread\">\n            <div class=\"ph\" id=\"l-head\"></div>\n            <div class=\"pb\" id=\"l-body\"></div>\n            <form class=\"cbox\" id=\"composer\">\n              <div class=\"cmdlist\" id=\"cmd-list\" role=\"listbox\" aria-label=\"Befehle\" hidden></div>\n              <div class=\"imgs\" id=\"chat-imgs\"></div>\n              <textarea id=\"chat-in\" rows=\"2\" placeholder=\"Claude antworten … Bilder einfügen mit ⌘V ( c )\" aria-label=\"Nachricht an Claude\"></textarea>\n              <div class=\"cb\">\n                <button type=\"button\" class=\"clip\" id=\"chat-clip\" title=\"Bild anhängen\" aria-label=\"Bild anhängen\">📎</button>\n                <input type=\"file\" id=\"chat-file\" accept=\"image/png,image/jpeg,image/webp,image/gif\" multiple hidden>\n                <select id=\"chat-mode\" aria-label=\"Wer bearbeitet den Auftrag\"><option value=\"auto\">Auto · lokal zuerst</option><option value=\"code\">Claude Code · alle Werkzeuge</option><option value=\"tief\">Inbox-Claude · gründlich</option><option value=\"schnell\">Inbox-Claude · schnell</option></select>\n                <button type=\"button\" class=\"btn quiet\" id=\"chat-cc\" title=\"Auftrag mit Thread-Kontext für die Claude-Session kopieren\" style=\"font-size:var(--fs-md);padding:3px 8px\">In Claude Code fragen</button>\n                <span class=\"note\" id=\"chat-st\"></span>\n                <span class=\"spacer\"></span>\n                <button type=\"button\" class=\"btn quiet\" id=\"chat-stop\" hidden>Stopp</button>\n                <button type=\"submit\" class=\"roundsend\" id=\"chat-send\" aria-label=\"An Claude senden\">↑</button>\n              </div>\n            </form>\n          </section>\n          <section class=\"pane r\" aria-label=\"Nachrichtenverlauf\">\n            <div class=\"ph\" id=\"r-head\"></div>\n            <div class=\"pb\" id=\"r-body\"></div>\n            <div id=\"r-comp\"></div>\n          </section>\n        </div>\n      </div>\n    </div>\n  </section>\n</div>\n</div>\n<aside class=\"vdrawer\" id=\"vdrawer\" aria-label=\"Vorschau\" hidden><div class=\"vbox\" id=\"vd-box\"></div></aside>\n<div class=\"menu\" id=\"menu\" role=\"menu\" hidden></div>\n<div class=\"toast\" id=\"toast\" role=\"status\" hidden></div>");})();
 var AUSGABE="v1";
 /* ---------------- Lokaler Host: Laniakea ohne Claude-Artefakt ----------------
@@ -1003,7 +1003,7 @@ function zielAus0(info){
   return (an||titel)?{ziel:"",an,titel,kanal}:null;
 }
 function antwortBloecke(text){ const out=[], re=/```(antwort[^\n]*)\n([\s\S]*?)```/g; let m; const s=String(text||"");
-  while((m=re.exec(s))) out.push({z:zielAus(m[1]),body:m[2].replace(/\s+$/,"").replace(/^\n+/,"")}); return out; }
+  while((m=re.exec(s))) out.push({z:zielAus(m[1]),kopf:m[1],body:m[2].replace(/\s+$/,"").replace(/^\n+/,"")}); return out; }
 function aktionLabel(z){ if(!z) return "↪ Antwort übernehmen"; const typ=(z.ziel||"").split(":")[0]||z.kanal;
   if(z.ziel==="text") return "📋 Kopieren: "+(z.titel||(z.an?"Text für "+z.an:"Text"));
   if(z.ziel==="termin:neu") return "📅 Termin anlegen"+(z.titel?": "+z.titel:"");
@@ -1319,7 +1319,7 @@ function renderLeft(){
   const sess=(t.quellen||[]).find(x=>x.typ==="session");
   if(sess&&!S.tr&&S.ccAvail&&S.trLiveFor!==t.id) trLive(t,sess);
   fill($("l-head"),
-    !S.ro&&(S.chat.length||(S.tr?.nachrichten||[]).length||!!S.cb[t.id])&&h("button",{type:"button",class:"btn draftbtn act-btn",disabled:laeuft(t)||(!S.ccAvail&&!sample),title:isMeet(t)?"Komplette Vorbereitung aus allen Quellen":"Gesamten Kontext prüfen und die nächsten Aktionen fertig vorbereiten",
+    !S.ro&&!isMeet(t)&&(S.chat.length||(S.tr?.nachrichten||[]).length||!!S.cb[t.id])&&h("button",{type:"button",class:"btn draftbtn act-btn",disabled:laeuft(t)||(!S.ccAvail&&!sample),title:isMeet(t)?"Komplette Vorbereitung aus allen Quellen":"Gesamten Kontext prüfen und die nächsten Aktionen fertig vorbereiten",
       onclick:()=>isMeet(t)?meetingPrep(t):draftAntwort(t)},laeuft(t)?"läuft …":isMeet(t)?"✦ Prep erstellen":"✦ Antwort entwerfen"),
     fileStrip(t),
     /* V93: zugeordnete Claude-Session direkt öffnen */
@@ -1327,7 +1327,7 @@ function renderLeft(){
   const out=[];
   out.push(h("div",{class:"cl-stand"},
     h("span",{class:"lb"},"Stand"+(S.busy[t.id]?" · "+S.busy[t.id]:"")+" ",modBadge(t.modell_info),rtDaumenEl(t)),
-    h("div",{style:"font-weight:var(--fw-semibold)",text:isMeet(t)&&t.vorbereitung_noetig&&(t.vorbereitung_todos||[]).length?"→ Vor dem Termin: "+t.vorbereitung_todos.join(" · "):t.naechster_schritt?"→ "+t.naechster_schritt:"Noch kein nächster Schritt. „Update“ prüft den Thread neu."}),   /* INB-25 */
+    h("div",{style:"font-weight:var(--fw-semibold)",text:isMeet(t)&&!t.naechster_schritt&&t.vorbereitung_noetig&&(t.vorbereitung_todos||[]).length?"→ Vor dem Termin: "+t.vorbereitung_todos.join(" · "):t.naechster_schritt?"→ "+t.naechster_schritt:"Noch kein nächster Schritt. „Update“ prüft den Thread neu."}),   /* INB-25 */
     t.zusammenfassung&&h("div",{class:"note",style:"font-size:var(--fs-base)",text:t.zusammenfassung}),
     t.goldfish_hinweis&&h("div",{class:"note",text:"aus Goldfish: "+t.goldfish_hinweis}),
     jobFremd(t.cc_job)&&ui.note("⏳ Ein Agent arbeitet gerade auf „"+t.cc_job.geraet+"“ an diesem Thread (seit "+dtime(t.cc_job.start)+"). Neue Aufträge sind bis dahin gesperrt."),
@@ -1335,6 +1335,7 @@ function renderLeft(){
       ui.stack("tight",t.uebergabe.getan&&ui.note("Getan: "+t.uebergabe.getan),t.uebergabe.offen&&ui.note("Offen: "+t.uebergabe.offen),t.uebergabe.probleme&&ui.note("Probleme: "+t.uebergabe.probleme))),
     t.entwurf&&h("div",{class:"md"},h("div",{class:"antwort",text:t.entwurf})),
     t.entwurf&&!S.ro&&h("div",{class:"cl-acts"},h("button",{class:"btn act-btn",onclick:e=>takeOver(t.entwurf,t.entwurf_ziel?{ziel:t.entwurf_ziel,an:t.entwurf_an||""}:null,t.naechster_schritt||"",e.currentTarget),text:"↪ Antwort übernehmen"+(t.entwurf_ziel?" ("+zielLabel({ziel:t.entwurf_ziel,an:t.entwurf_an})+")":"")}),copyBtn(()=>t.entwurf))));
+  if(isMeet(t)){ const tp=mTodoPanel(t); if(tp) out.push(tp); }   /* INB-26 */
   const tr=(S.tr?.nachrichten||[]);
   if(tr.length){
     if(S.tr.gesamt&&S.tr.gesamt>tr.length) out.push(h("div",{class:"divider",text:"ältere Teile der Session nur in der Claude-App"}));
@@ -1346,8 +1347,8 @@ function renderLeft(){
   if(b&&b.id===t.id) out.push(h("div",{class:"cl-ai",id:"bub-live"},...(b.ccJob?agentLive(b):[b.text?md(b.text):h("span",{class:"note",text:b.step||"Claude denkt nach …"})])));
   if(!(b&&b.id===t.id)){ const ev=erledigtVorschlag(t); if(ev) out.push(ev); }
   if(!tr.length&&!S.chat.length&&!(b&&b.id===t.id)) out.push(h("div",{class:"emptyact"},
-    !S.ro&&h("button",{type:"button",class:"btn act-btn",disabled:laeuft(t)||(!S.ccAvail&&!sample),onclick:()=>isMeet(t)?meetingPrep(t):draftAntwort(t)},isMeet(t)?"✦ Prep erstellen":"✦ Antwort entwerfen"),
-    h("p",{class:"note",text:isMeet(t)?"Claude liest alle Quellen zu Teilnehmern und Thema und erstellt Agenda, Vorbereitung und Lösungsvorschlag. Oder schreib unten, was Claude tun soll.":"Claude prüft alle Quellen des Threads und bereitet die nächsten Aktionen fertig vor. Oder schreib unten, was Claude tun soll – Bilder fügst du mit ⌘V ein. Gesendet wird erst, wenn du es bestätigst."})));
+    !S.ro&&!isMeet(t)&&h("button",{type:"button",class:"btn act-btn",disabled:laeuft(t)||(!S.ccAvail&&!sample),onclick:()=>draftAntwort(t)},"✦ Antwort entwerfen"),
+    h("p",{class:"note",text:isMeet(t)?"Agenda, Vorbereitung und deine To-dos mit fertigen Aktionen bereitet der Lauf vor (morgens und um 8:30, 12 und 16 Uhr). Willst du etwas anderes, schreib es unten.":"Claude prüft alle Quellen des Threads und bereitet die nächsten Aktionen fertig vor. Oder schreib unten, was Claude tun soll – Bilder fügst du mit ⌘V ein. Gesendet wird erst, wenn du es bestätigst."})));
   fill(body,...out); keepBottom(body,was); agMarkSel();
   { const all=[...$("l-head").querySelectorAll(".act-btn"),...body.querySelectorAll(".act-btn")]; all.forEach(x=>x.classList.remove("accent"));
     const en=sel=>[...body.querySelectorAll(sel)].filter(x=>!x.disabled);
@@ -1441,7 +1442,7 @@ function renderRight(){
   else if(x.typ==="hubspot") fill(body,...hubView(s));
   else if(x.typ==="artifact") fill(body,...artView(s));
   else if(x.typ==="confluence") fill(body,...confView(s));
-  else if(x.typ==="meetingnotes") fill(body,...meetingNotesView(t));
+  else if(x.typ==="meetingnotes"){ if(body.contains(document.activeElement)&&["TEXTAREA","INPUT"].includes(document.activeElement.tagName)) mLiveAktualisieren(t); else fill(body,...meetingNotesView(t)); }   /* MTG-08: nie unter laufendem Tippen neu zeichnen */
   else if(x.typ==="herkunft") fill(body,...herkunftView(t));
   else fill(body,...s.items.map(m=>h("div",{class:"sl"},h("span",{class:"sq",text:m.ok?"✓":"!"}),h("div",null,h("div",null,h("span",{class:"nm",text:m.who}),h("span",{class:"tm",text:dtime(m.when)})),txDiv(m.body),m.meta&&h("div",{class:"note",text:m.meta})))));
   if(x.typ==="meetingnotes"||x.typ==="herkunft"){ if(S.mnTop!==t.id+key){ S.mnTop=t.id+key; body.scrollTop=0; } } else keepBottom(body,was);
@@ -2403,6 +2404,8 @@ function meetKontext(t){
   return ["## Termin","Zeit: "+(t.ganztag?"ganztägig ":"")+(t.start||"")+" – "+(t.ende||""),"Teilnehmer: "+(tn||"–"),"Organisator: "+(t.organisator||"–"),t.ort?"Ort/Link: "+t.ort:"",
     t.beschreibung?"Einladungstext:\n"+cut(t.beschreibung,3000):"",
     "Agenda ("+(t.agenda_quelle||"–")+"):\n"+(t.agenda||"–"),"Vorbereitung:\n"+(t.vorbereitung||"–"),"Lösungsvorschlag:\n"+(t.loesung||"–"),
+    (t.vorbereitung_todos||[]).length?"Meine To-dos vor dem Termin:\n"+t.vorbereitung_todos.map((x,i)=>(i+1)+". "+x).join("\n"):"",
+    t.vorbereitung_aktionen?"vorbereitung_aktionen (bisher vorbereitete Aktionen zu den To-dos):\n"+cut(t.vorbereitung_aktionen,6000):"",
     t.notizen_zusammenfassung?"Notizen nach dem Termin:\n"+t.notizen_zusammenfassung+(t.notizen_action_items?"\nAction Items:\n"+t.notizen_action_items:""):"",
     t.transkript?"Transkript (gekürzt):\n"+cut(t.transkript,20000):"",
     "Hinweis: Das ist ein Termin. Zusätzliche Felder für ÄNDERUNGEN: agenda (Markdown), vorbereitung (Markdown: Kontext, Stand je Thema, offene Punkte, Fragen an die Teilnehmer), loesung (Markdown: fertig ausgearbeitete Lösung/Empfehlung), notizen_zusammenfassung, notizen_action_items. zusammenfassung = Kern in 2–3 Sätzen, naechster_schritt = Ziel des Termins in einem Satz."].filter(Boolean).join("\n");
@@ -2635,6 +2638,8 @@ function applyChanges(t,a){
   if(typeof a.naechster_schritt==="string"&&a.naechster_schritt) d.naechster_schritt=cut(a.naechster_schritt,300);
   if(typeof a.entwurf==="string") d.entwurf=a.entwurf;
   for(const k of ["agenda","vorbereitung","loesung","notizen_zusammenfassung","notizen_action_items"]) if(typeof a[k]==="string"&&a[k].trim()) d[k]=a[k];
+  if(typeof a.vorbereitung_aktionen==="string"&&/```antwort/.test(a.vorbereitung_aktionen)) d.vorbereitung_aktionen=a.vorbereitung_aktionen;   /* INB-26 */
+  if(Array.isArray(a.vorbereitung_todos)){ d.vorbereitung_todos=a.vorbereitung_todos.map(x=>cut(String(x||"").trim(),160)).filter(Boolean).slice(0,5); d.vorbereitung_noetig=d.vorbereitung_todos.length>0; }
   if(d.agenda) d.agenda_quelle=a.agenda_quelle==="Einladung"?"Einladung":"vorbereitet";
   if(d.vorbereitung||d.loesung) d.prep_am=new Date().toISOString();
   if(typeof a.entwurf_ziel==="string"&&/^(gmail|slack):[A-Za-z0-9._:-]+$/.test(a.entwurf_ziel)){ d.entwurf_ziel=a.entwurf_ziel; d.entwurf_an=cut(a.entwurf_an||"",60); }
@@ -2645,7 +2650,7 @@ function applyChanges(t,a){
   if(/^\d{4}-\d\d-\d\d$/.test(a.faellig||"")&&a.faellig!==now.faellig) v.faellig=a.faellig;
   const p=Math.round(Number(a.prio)); if(a.prio!=null&&Number.isFinite(p)&&p!==Math.round(now.prio||0)){ v.prio=Math.max(0,Math.min(100,p)); v.prio_grund=cut(a.prio_grund||"",200); }
   const keys=Object.keys(d);
-  const names={zusammenfassung:"Zusammenfassung",naechster_schritt:"nächster Schritt",entwurf:"Entwurf"};
+  const names={zusammenfassung:"Zusammenfassung",naechster_schritt:"nächster Schritt",entwurf:"Entwurf",vorbereitung_todos:"To-dos vor dem Termin",vorbereitung_aktionen:"vorbereitete Aktionen"};
   const lbl=[...new Set(keys.map(k=>names[k]).filter(Boolean))];
   if(keys.length) patch(now,d,cut(a.ereignis||("im Chat aktualisiert: "+lbl.join(", ")),140),"Chat mit Claude","Claude");
   return {lbl:lbl.map(x=>x+" aktualisiert"),vorschlag:Object.keys(v).length?v:null};
@@ -2952,8 +2957,8 @@ function agIcon(n){ const t=agTyp(n); if(t) return logo(t,16); n=String(n||"");
 function agKurz(d){ const k=String(d?.kurz||""); return d?.name==="ToolSearch"?k.replace(/^select:/,"").split(",").map(x=>toolKurz(x.trim())).join(", "):k; }
 function agLabel(d){ const n=String(d.name||""), k=n.split("__").pop(); return AG_VERB[k]||AG_VERB[n]||toolKurz(n); }
 function agStepOpen(job,d){ if(!job||!d?.id) return; openItem({k:"schritt",id:job+"/"+d.id,job,sid:d.id,name:d.name,titel:agLabel(d)+(d.kurz?" · "+cut(agKurz(d),60):"")}); }
-function agAktionen(text){ if(S.ro) return []; const offen=belegOffen(text);
-  return antwortBloecke(text).map(b=>{ const z=b.z, typ=z?((z.ziel||"").split(":")[0]||z.kanal):"";
+function agAktionen(text,nur){ if(S.ro) return []; const offen=belegOffen(text);
+  return antwortBloecke(text).filter(nur||(()=>true)).map(b=>{ const z=b.z, typ=z?((z.ziel||"").split(":")[0]||z.kanal):"";
     const lg=["slack","gmail","jira"].includes(typ)?logo(typ,16):z?.ziel==="termin:neu"?logo("kalender",16):ui.badge(z?.ziel==="text"?"Text":"↪");
     const was=z?.ziel==="termin:neu"?"Termin anlegen"+(z.titel?": "+z.titel:"")+(z.an?" mit "+z.an.split(/[,;]/).length+" Gästen":""):z?.ziel==="text"?"Text „"+(z.titel||"Text")+"“ kopieren":z?.ziel==="jira:neu"?"Jira-Ticket anlegen"+(z.projekt?" ("+z.projekt+")":""):typ==="jira"?"Kommentar in "+z.ziel.slice(5):(typ==="slack"?"Slack-Nachricht":typ==="gmail"?"Mail":"Antwort")+(z?.an?" an "+z.an:"");
     const pruef=z?.art==="pruefung", gesperrt=offen&&!pruef;
@@ -5267,7 +5272,7 @@ function renderMList(){
   if(S.scrollList){ S.scrollList=false; } box.querySelector('[aria-current="true"]')?.scrollIntoView({block:"nearest"});
 }
 function renderMNav(){
-  const t=cur(); if(!t) return; const box=$("t-nav");
+  const t=cur(); if(!t) return; const box=$("t-nav"); box.hidden=false;   /* renderNav/renderHead blenden die Leiste bei normalen Threads aus */
   const ord=S.order, i=ord.indexOf(t.id);
   fill(box,
     h("button",{class:"btn quiet listbtn",onclick:()=>{document.body.classList.add("showside");},text:"☰ Liste"}),
@@ -5277,7 +5282,8 @@ function renderMNav(){
     h("span",{class:"spacer"}),
     h("div",{class:"tbar"},
       !S.ro&&(t.notizen_zusammenfassung||mEnd(t)<new Date())&&h("button",{class:"btn",disabled:laeuft(t),onclick:()=>meetingNotes(t),text:"Notizen holen"}),
-      t.meet_link&&okUrl(t.meet_link)&&h("a",{class:"btn",href:t.meet_link,target:"_blank",rel:"noopener",text:"Beitreten ↗"}),
+      t.meet_link&&okUrl(t.meet_link)&&h("a",{class:"btn"+(mEnd(t)>=new Date()?" primary":""),href:t.meet_link,target:"_blank",rel:"noopener",text:"Beitreten ↗"}),   /* INB-26: Haupt-Knopf */
+      mAufnahmeKnopf(t),
       t.kalender_url&&okUrl(t.kalender_url)&&h("a",{class:"btn quiet",href:t.kalender_url,target:"_blank",rel:"noopener",text:"Im Kalender ↗"})));
 }
 function renderMHead(){
@@ -5295,6 +5301,17 @@ function renderMHead(){
       h("span",{class:"av",style:"width:22px;height:22px;font-size:var(--fs-2xs);background:"+avFarbe(p.name||p.email),text:initials(p.name||p.email)}),
       (p.name||p.email)+(p.ich?" (ich)":""))),tn.length>14&&h("span",{class:"note",text:"+"+(tn.length-14)+" weitere"})));
 }
+/* INB-26: Meine To-dos vor dem Termin im Agent-Bereich – je To-do die fertig vorbereitete Aktion (Klick öffnet rechts zum Prüfen und Senden) */
+function mTodoPanel(t){
+  const td=t.vorbereitung_noetig?(t.vorbereitung_todos||[]):[]; if(!td.length||mEnd(t)<new Date()) return null;
+  const ak=String(t.vorbereitung_aktionen||""), nr=b=>Number((String(b.kopf||"").match(/todo\s*=\s*"(\d+)"/)||[])[1]||0);
+  const erl=t.status==="erledigt";
+  const zeilen=td.map((x,i)=>{ const akt=ak?agAktionen(ak,b=>nr(b)===i+1):[];
+    return ui.stack("tight",ui.checkItem(String(x),erl?"erledigt":"offen"),
+      akt.length?ui.list(...akt):null); });
+  const rest=ak?agAktionen(ak,b=>!nr(b)||nr(b)>td.length):[];
+  return ui.panel({cls:"wash"},ui.head("Deine To-dos vor dem Termin",t.vorbereitung_grund||"Klick auf eine Aktion öffnet sie rechts – prüfen, bearbeiten, senden"),...zeilen,rest.length?ui.list(...rest):null);
+}
 function meetingNotesView(t){
   const sec=(titel,extra,...kids)=>h("section",null,h("h3",null,titel,extra),...kids);
   const mdBox=(text,cls)=>h("div",{class:"box cl-ai"+(cls?" "+cls:"")},md(text));
@@ -5302,22 +5319,27 @@ function meetingNotesView(t){
   if(t.vorbereitung_noetig&&(t.vorbereitung_todos||[]).length) out.push(sec("Deine To-dos vor dem Termin",null,   /* INB-25 */
     t.vorbereitung_grund?ui.note(t.vorbereitung_grund):null, ui.stack("tight",...t.vorbereitung_todos.map(x=>ui.checkItem(String(x),t.status==="erledigt"?"erledigt":"offen")))));
   out.push(sec("Agenda",t.agenda?h("span",{class:"mpill agenda",text:t.agenda_quelle==="Einladung"?"aus der Einladung":"von uns vorbereitet"}):null,
-    t.agenda?mdBox(t.agenda):h("p",{class:"note",text:"Noch keine Agenda. Die Morgen-Vorbereitung übernimmt sie aus der Einladung oder schlägt eine vor – oder klick oben „Prep erstellen“."})));
+    t.agenda?mdBox(t.agenda):h("p",{class:"note",text:"Noch keine Agenda. Die Morgen-Vorbereitung übernimmt sie aus der Einladung oder schlägt eine vor (auch um 8:30, 12 und 16 Uhr)."})));
   if(t.zusammenfassung||t.naechster_schritt) out.push(sec("Worum es geht",null,h("div",{class:"box cl-ai"},t.zusammenfassung&&md(t.zusammenfassung),t.naechster_schritt&&h("p",{style:"margin:0"},h("b",{text:"Ziel: "}),t.naechster_schritt))));
   out.push(sec("Vorbereitung",t.prep_am?h("span",{class:"note",style:"text-transform:none;letter-spacing:0",text:"Stand "+dtime(t.prep_am)}):null,
     t.vorbereitung?mdBox(t.vorbereitung):h("p",{class:"note",text:"Noch keine Vorbereitung. Die Automation erstellt sie morgens für heute und den nächsten Arbeitstag."})));
   if(t.loesung) out.push(sec("Lösungsvorschlag",null,mdBox(t.loesung,"sol")));
+  if(t.transkript_live&&!t.transkript) out.push(sec("Live-Transkript",h("span",{class:"note mstand",text:"läuft lokal mit · Stand "+dtime(t.transkript_live_am)}),   /* MTG-08 */
+    h("div",{class:"tr",id:"m-live",text:t.transkript_live})));
+  if(t.transkript_live||t.meine_notizen||(mStart(t)<=new Date()&&mEnd(t)>=new Date())) out.push(sec("Meine Notizen",null,mNotizFeld(t)));
+  if((t.stimmen_offen||[]).length) out.push(sec("Wer spricht hier?",null,mStimmen(t)));   /* MTG-11 */
   const nach=[];
   if(t.notizen_zusammenfassung) nach.push(mdBox(t.notizen_zusammenfassung));
   if(t.notizen_action_items) nach.push(h("div",null,h("h4",{style:"margin:6px 0",text:"Action Items"}),mdBox(t.notizen_action_items)));
   { const auf=tasksAll().filter(x=>x.aus_meeting===t.id||(t.aufgaben_ids||[]).includes(x.id));
-    if(auf.length) nach.push(h("div",null,h("h4",{style:"margin:6px 0",text:"In deiner Inbox"}),h("div",{class:"box",style:"padding:6px"},auf.map(x=>h("button",{type:"button",class:"mtask",onclick:()=>go("thread-"+x.id)},
+    if(auf.length&&!t.aufgaben_bestaetigt_am&&!S.ro) nach.unshift(mAufgabenPruefen(t,auf));   /* MTG-12 */
+    else if(auf.length) nach.push(h("div",null,h("h4",{style:"margin:6px 0",text:"In deiner Inbox"}),h("div",{class:"box",style:"padding:6px"},auf.map(x=>h("button",{type:"button",class:"mtask",onclick:()=>go("thread-"+x.id)},
       h("span",{class:"check"+(x.status==="erledigt"?" done":""),"aria-hidden":"true",text:"✓"}),h("span",{class:"tt",text:x.titel||""}),h("span",{class:"note",text:STATUS[x.status||"neu"]+(x.faellig?" · fällig "+dshort(x.faellig):"")}))))));
     else if(t.notizen_action_items) nach.push(h("p",{class:"note",text:t.aufgaben_uebernommen_am?"Keine Aufgaben für dich darin.":"Die Action Items kommen beim nächsten Lauf als Aufgaben in deine Inbox."})); }
   if(t.transkript) nach.push(h("details",null,h("summary",{text:"Transkript anzeigen ("+Math.round(String(t.transkript).length/1000)+"k Zeichen)"}),h("div",{class:"tr",text:t.transkript})));
   if(t.notizen_url&&okUrl(t.notizen_url)) nach.push(h("a",{href:t.notizen_url,target:"_blank",rel:"noopener",class:"note",style:"color:var(--accent)",text:"Notizen-Dokument öffnen ↗"}));
   out.push(sec("Nach dem Termin",t.notizen_quelle?h("span",{class:"note",style:"text-transform:none;letter-spacing:0",text:"aus "+t.notizen_quelle+(t.notizen_am?" · "+dtime(t.notizen_am):"")}):null,
-    nach.length?nach:h("p",{class:"note",text:mEnd(t)<new Date()?"Noch keine Notizen gefunden. Die Läufe um 12:00 und 16:00 holen Zusammenfassung und Transkript (Gemini-Notizen, Claude-Meetings oder Goldfish) – oder klick „Notizen holen“.":"Nach dem Termin kommen hier Zusammenfassung, Action Items und das Transkript rein."})));
+    nach.length?nach:h("p",{class:"note",text:mEnd(t)<new Date()?"Noch keine Notizen gefunden. Die Läufe um 12:00 und 16:00 holen Zusammenfassung und Transkript (lokale Aufnahme, Gemini-Notizen, Claude-Meetings oder Goldfish) – oder klick „Notizen holen“.":"Nach dem Termin kommen hier Zusammenfassung, Action Items und das Transkript rein."})));
   if(t.beschreibung) out.push(h("details",null,h("summary",{text:"Einladungstext"}),h("div",{class:"tr",text:t.beschreibung})));
   return [h("div",{class:"mnotes"},out)];
 }
@@ -5331,18 +5353,101 @@ function draftAntwort(t){
 function meetingPrep(t){
   mAsk(t,"Erstelle die komplette Vorbereitung für diesen Termin. Lies dazu alles Relevante zu Teilnehmern und Thema: Mails (Gmail), Slack, Jira, HubSpot (Firma/Deal/Ticket), meine Inbox-Threads, Goldfish und verknüpfte Artefakte. "+
    "Liefere: 1) Agenda – aus der Einladung übernehmen oder, falls keine da ist, eine sinnvolle vorschlagen; 2) Vorbereitung – Kontext, Stand je Thema, offene Punkte, Fragen an die Teilnehmer, Risiken; 3) Lösungsvorschlag – fertig ausgearbeitet, so dass ich ihn im Termin vorschlagen kann. "+
-   "Schreib das Ergebnis lesbar in deine Antwort UND in die ÄNDERUNGEN-Zeile (agenda, agenda_quelle, vorbereitung, loesung, zusammenfassung, naechster_schritt).",{ziel:"code",grund:"Termin-Vorbereitung"});
+   "4) Meine To-dos vor dem Termin – was "+ICH+" selbst vorher tun muss (0–5, Verb zuerst, nur belegt). Bereite jedes To-do, das sich vorbereiten lässt, fertig als antwort-Block vor (Slack-Nachricht oder Mail an die Person, Jira-Kommentar, Termin, Text zum Einfügen) und setz in den Kopf des Blocks todo=\"<Nummer des To-dos, ab 1>\". Gesendet wird nichts, nur vorbereitet. "+
+   "Schreib das Ergebnis lesbar in deine Antwort UND in die ÄNDERUNGEN-Zeile (agenda, agenda_quelle, vorbereitung, loesung, zusammenfassung, naechster_schritt, vorbereitung_todos als Liste, vorbereitung_aktionen = alle antwort-Blöcke der To-dos als ein Text).",{ziel:"code",grund:"Termin-Vorbereitung"});
 }
 function meetingNotes(t){
-  mAsk(t,"Der Termin ist vorbei. Suche die Notizen und das Transkript: zuerst die Gemini-Notizen bzw. das Notizen-Dokument am Kalendereintrag (Google Drive), dann Claude-Meetings, dann Goldfish. "+
+  mAsk(t,"Der Termin ist vorbei. Suche die Notizen und das Transkript: zuerst ein lokales Transkript (Feld transkript mit notizen_quelle Lokal aus dem eigenen Mitschnitt), dann die Gemini-Notizen bzw. das Notizen-Dokument am Kalendereintrag (Google Drive), dann Claude-Meetings, dann Goldfish. "+
    "Fasse zusammen (Entscheidungen, offene Punkte) und liste die Action Items mit Verantwortlichen. Schreib in die ÄNDERUNGEN-Zeile: notizen_zusammenfassung, notizen_action_items. Das Transkript selbst trägt der Lauf ein.",{ziel:"code",grund:"Termin-Nachbereitung"});
 }
 
+/* MTG-08: Live-Transkript mitlaufen lassen + eigene Notizen während des Meetings (Feld meine_notizen, fließt in die Zusammenfassung) */
+const M_NOTIZ_T={};
+function mNotizFeld(t){
+  const ta=h("textarea",{class:"mnotiz",rows:"5","aria-label":"Meine Notizen",placeholder:"Notizen während des Meetings – Claude nimmt sie in die Zusammenfassung auf.",disabled:S.ro});
+  ta.value=t.meine_notizen||"";
+  const speichern=()=>{ clearTimeout(M_NOTIZ_T[t.id]); const v=ta.value; if(v===(byId(t.id)?.meine_notizen||"")) return;
+    write(t.id,()=>db.doc("threads/"+t.id).update({meine_notizen:v})).catch(()=>toast("Notizen nicht gespeichert.",true)); };
+  ta.addEventListener("input",()=>{ clearTimeout(M_NOTIZ_T[t.id]); M_NOTIZ_T[t.id]=setTimeout(speichern,1200); });
+  ta.addEventListener("blur",speichern);
+  return ta;
+}
+function mLiveAktualisieren(t){
+  const box=$("m-live"); if(!box||!t.transkript_live||box.textContent===t.transkript_live) return;
+  const unten=box.scrollTop+box.clientHeight>=box.scrollHeight-20; box.textContent=t.transkript_live; if(unten) box.scrollTop=box.scrollHeight;
+}
+
+/* MTG-10: Aufnahme von Hand starten. Sichtbar am Termintag bis zum Ende (INB-27), nicht im Profil Privat und nicht nur lesend.
+   Startet den Rekorder sofort mit Fenster (Live-Text, Notizen, Pause, Beenden, Verwerfen). */
+function mAufnahmeKnopf(t){
+  if(PRIVAT||S.ro||S.ccState!=="ok"||t.ganztag) return null;
+  const jetzt=Date.now(), st=mStart(t).getTime(), en=mEnd(t).getTime();
+  if(jetzt>en||new Date(st).toDateString()!==new Date().toDateString()) return null;   /* INB-27: am Termintag bis Ende, nicht erst 15 Min. vorher */
+  return h("button",{class:"btn",title:"Mitschnitt auf diesem Mac starten (Ton bleibt lokal)",onclick:e=>mAufnahmeStart(t,e.currentTarget),text:"● Aufnehmen"});
+}
+async function mAufnahmeStart(t,btn){
+  if(btn) btn.disabled=true;
+  try{
+    const r=await ccCall("mitschnitt_starten",{meeting_id:t.id});
+    if(r.ok) toast("Rekorder startet. Fenster und rotes ● in der Menüleiste zeigen den Stand.");
+    else toast(r.fehler||"Ging nicht.",!r.laeuft);
+  }catch(e){ toast(mcpText(e,CC),true); }
+  if(btn) btn.disabled=false;
+}
+
+/* MTG-11: Stimmen ohne Profil nach dem Meeting einer Person zuordnen. Die Brücke übernimmt stimmen_zuordnung binnen
+   einer Minute: Profil lernen, „Unbekannt N“ in Transkript, Notizen und Aufgaben ersetzen, stimmen_offen leeren. */
+const M_STIMME={};
+function mStimmen(t){
+  const tn=[...new Set((t.teilnehmer||[]).filter(p=>!p.ich).map(p=>p.name||p.email).filter(Boolean))];
+  const opts=tn.map(n=>[n,n]); opts.push(["-","Nicht zuordnen"]);
+  const wahl=M_STIMME[t.id]||(M_STIMME[t.id]={}), z=t.stimmen_zuordnung||{}, vs=t.stimmen_vorschlag||{};
+  const wartet=Object.keys(z).length>0;
+  const zeilen=t.stimmen_offen.map(o=>{
+    if(!(o.id in wahl)) wahl[o.id]=z[o.id]||vs[o.id]||o.vorschlag||(tn.length===1?tn[0]:undefined);
+    if(wahl[o.id]&&!opts.some(([v])=>v===wahl[o.id])) opts.unshift([wahl[o.id],wahl[o.id]]);
+    return h("div",{class:"mstimme"},
+      h("div",{class:"mstimme-t"},h("b",{text:o.id}),ui.note(" · "+Math.max(1,Math.round((o.sekunden||0)/60))+" Min. gesprochen"),o.beispiel?h("div",{class:"note",text:"„"+o.beispiel+"“"}):null),
+      ui.select(opts,wahl[o.id],v=>{ wahl[o.id]=v; },{label:"Wer ist "+o.id+"?",leer:"Wer ist das?",disabled:wartet||S.ro}));
+  });
+  const los=()=>{ const neu={}; for(const o of t.stimmen_offen) if(wahl[o.id]) neu[o.id]=wahl[o.id]==="-"?"":wahl[o.id];
+    if(!Object.keys(neu).length){ toast("Erst eine Person wählen.",true); return; }
+    write(t.id,()=>db.doc("threads/"+t.id).update({stimmen_zuordnung:neu}))
+      .then(()=>toast("Gespeichert. Transkript, Notizen und Aufgaben bekommen in etwa einer Minute die Namen."),e=>toast(dbText(e),true)); };
+  return ui.stack("tight",ui.note("Diese Stimmen kenne ich noch nicht. Ordne sie einmal zu – ab dem nächsten Meeting erkenne ich sie selbst."),...zeilen,
+    wartet?ui.note("Wird übernommen …"):ui.cluster(ui.btn("Zuordnen","primary",{disabled:S.ro,onclick:los})));
+}
+
+/* MTG-12: Aufgaben aus dem Meeting prüfen – Titel und Termin direkt ändern, löschen, mit „Passt so“ abschließen
+   (aufgaben_bestaetigt_am). Danach zeigt das Meeting die Aufgaben nur noch als Liste „In deiner Inbox“. */
+function mAufgabenPruefen(t,auf){
+  const fehler=e=>toast(dbText(e),true);
+  const zeile=x=>{
+    const ti=h("input",{type:"text",class:"mt-titel",value:x.titel||"","aria-label":"Aufgabe"});
+    const sp=()=>{ const v=ti.value.trim(); if(!v||v===(byId(x.id)?.titel||"")) return; write(x.id,()=>db.doc("threads/"+x.id).update({titel:v})).catch(fehler); };
+    ti.addEventListener("blur",sp); ti.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); ti.blur(); } });
+    const da=h("input",{type:"date",class:"mt-datum",value:String(x.faellig||"").slice(0,10),"aria-label":"Fällig am",
+      onchange:e=>write(x.id,()=>db.doc("threads/"+x.id).update({faellig:e.target.value||null})).catch(fehler)});
+    let scharf=null;
+    const del=ui.btn("Löschen","quiet",{title:"Aufgabe löschen",onclick:async()=>{
+      if(!scharf){ del.textContent="Wirklich löschen?"; scharf=setTimeout(()=>{ scharf=null; del.textContent="Löschen"; },4000); return; }
+      clearTimeout(scharf);
+      try{ await write(x.id,()=>db.doc("threads/"+x.id).delete());
+        await write(t.id,()=>db.doc("threads/"+t.id).update({aufgaben_ids:(byId(t.id)?.aufgaben_ids||[]).filter(i=>i!==x.id)})); toast("Aufgabe gelöscht."); }
+      catch(e){ fehler(e); } }});
+    return h("div",{class:"mt-zeile"},ti,da,x.status==="wartet"?ui.badge("Wartet","warm"):null,del);
+  };
+  return h("div",{class:"box mt-pruefen"},h("h4",{text:"Neu in deiner Inbox – bitte prüfen"}),
+    ui.note("Titel und Termin direkt ändern, Unpassendes löschen. Mit „Passt so“ ist das Meeting fertig verarbeitet."),
+    ...auf.map(zeile),
+    ui.cluster(ui.btn("Passt so","primary",{disabled:S.ro,onclick:()=>write(t.id,()=>db.doc("threads/"+t.id).update({aufgaben_bestaetigt_am:new Date().toISOString()}))
+      .then(()=>toast("Meeting fertig verarbeitet."),fehler)})));
+}
 
 /* ---------------- Einstellungen ---------------- */
 const SET_TABS_PRIVAT=[["allgemein","Allgemein","◐"],["verbindungen","Verbindungen","⇄"],["gedaechtnis","Gedächtnis","✦"],["modelle","Modelle","◈"]];
 const SET_TABS=[["allgemein","Allgemein","◐"],["benachrichtigungen","Benachrichtigungen","🔔"],["verbindungen","Verbindungen","⇄"],["freigaben","Freigaben","🔒"],["regeln","Regeln & Score","≡"],["gedaechtnis","Gedächtnis","✦"],["modelle","Modelle","◈"],["daten","Daten & Speicher","▤"]];
-const CONNS=[["Gmail","gmail","Mails lesen, antworten, Entwürfe","mcp:Gmail"],["Slack","slack","Nachrichten lesen, antworten, Entwürfe","mcp:Slack"],["Jira (Atlassian)","jira","Tickets lesen, anlegen, kommentieren","mcp:Atlassian MCP"],["HubSpot","hubspot","Tickets lesen, Status mitziehen","mcp:HubSpot"],["Goldfish (lokal)","session","Gedächtnis durchsuchen","mcp:host:goldfish"],["Claude Code (lokale Brücke)","session","Aufträge mit allen Werkzeugen, Dateien öffnen","mcp:host:inbox-werkbank"]];
+/* CONNS (feste Liste Gmail/Slack/Jira/HubSpot/Goldfish/Claude Code) entfernt, QUE-15: steht jetzt einmal unter „Konnektoren aus Claude“ bzw. „Laniakea selbst“ */
 const PERM_NAME={db:"Inbox-Datenbank",user:"Wer du bist",sample:"Inbox-Claude (direkte Antworten)",desktop:"Desktop-App (Benachrichtigungen, Dock)",mcp:"Konnektoren (gesamt)",notifications:"Benachrichtigungen"};
 function applyTheme(){ const v=store("inbox.theme")||"system"; if(v==="system") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=v; }
 applyTheme();
@@ -5359,13 +5464,15 @@ function slAppText(){ const a=S.slApp; if(!S.ccAvail) return "Braucht die Claude
   return "Slack meldet: "+(SL_APP_FEHLER[a.fehler]||a.fehler||"Fehler")+(a.fehler==="unklar"?" (Netz?)":""); }
 async function slAppPruefen(neu){ if(!S.ccAvail) return; try{ S.slApp=await ccCall("slack_app_status",{neu:!!neu}); }catch(e){ S.slApp={ok:false,fehler:"bruecke"}; } if(S.view==="settings") renderSettings(); }
 /* Eigener Google-Login (ENT-19, Brücke google_*; nie Token oder Client-Daten) */
-const GG_STUFEN=[["basis","Gmail senden"],["lesen","Gmail lesen"],["kalender","Kalender"],["dateien","Eigene Dateien"]];
+/* E-47: Laniakea bleibt vorerst ohne Google-Prüfung – die Warnung beim ersten Verbinden vorab erklären */
+const GG_UNGEPRUEFT="Google zeigt beim Anmelden einmal „Google hasn’t verified this app“. Laniakea ist (noch) nicht von Google geprüft. Klicke auf „Advanced“ und dann auf „Go to Laniakea“. Danach bleibt die Anmeldung bestehen.";
+const GG_STUFEN=[["basis","Gmail senden"]];   /* E-48: Kalender/Dateien erst, wenn eine Funktion sie braucht */   /* E-46: Gmail lesen nicht mehr über den eigenen Login, sondern über den Gmail-Konnektor von Claude */
 const GG_LOGIN_FEHLER={abgelehnt:"Du hast die Anmeldung abgebrochen.",zeit:"Keine Rückmeldung von Google. Zeigte Google „Zugriff blockiert“, lässt der Workspace-Admin die App nicht zu.",
   abbruch:"Die Anmeldung wurde abgebrochen.",kein_refresh:"Google hat keinen dauerhaften Zugang geliefert – bitte erneut verbinden.",schluesselbund:"Der Zugang konnte nicht im Schlüsselbund gespeichert werden.",state:"Die Rückmeldung passte nicht zur Anmeldung – bitte erneut verbinden."};
 function ggText(){ const g=S.google; if(!S.ccAvail) return "Braucht die Brücke. Ohne Google-Login sendet die Inbox über den Gmail-Konnektor bzw. als Entwurf.";
   if(!g) return "Wird geprüft …"; if(!g.client) return "Der OAuth-Client fehlt im Schlüsselbund (Dienst agenten-inbox-google-client).";
   if(g.laeuft) return "Anmeldung läuft im Browser …";
-  if(!g.verbunden) return (g.login_fehler?(GG_LOGIN_FEHLER[g.login_fehler]||"Anmeldung fehlgeschlagen ("+g.login_fehler+").")+" ":"")+"Nicht verbunden. Bis dahin sendet die Inbox über den Gmail-Konnektor bzw. als Entwurf.";
+  if(!g.verbunden) return (g.login_fehler?(GG_LOGIN_FEHLER[g.login_fehler]||"Anmeldung fehlgeschlagen ("+g.login_fehler+").")+" ":"")+"Nicht verbunden. Bis dahin sendet die Inbox über den Gmail-Konnektor bzw. als Entwurf. "+GG_UNGEPRUEFT;
   if(g.fehler) return "Verbunden als "+(g.email||"?")+", aber Google nimmt den Zugang nicht mehr an"+(g.fehler==="abgelaufen"?" (im Testmodus gilt er 7 Tage)":"")+". Bitte neu verbinden.";
   return "Verbunden als "+(g.email||"?")+". Gmail-Antworten gehen direkt über deinen Login – im Thread, mit echten Links."; }
 async function ggVerbinden(stufe){
@@ -5383,10 +5490,12 @@ async function ggTrennen(){ try{ await ccCall("google_trennen",{}); toast("Googl
 function ggSection(){ if(PRIVAT) return null; const g=S.google||{};
   return [setRow("Google-Login",ggText(),ui.cluster(
       g.verbunden&&!g.fehler?h("button",{class:"btn quiet",onclick:()=>ggPruefen(true),text:"Prüfen"}):null,
-      g.client&&!g.laeuft&&(!g.verbunden||g.fehler)?h("button",{class:"btn accent",onclick:()=>ggVerbinden("basis"),text:g.verbunden?"Neu verbinden":"Mit Google verbinden"}):null,
+      g.client&&!g.laeuft&&(!g.verbunden||g.fehler)?h("button",{class:"btn accent",onclick:()=>ggVerbinden("alle"),text:g.verbunden?"Neu verbinden":"Mit Google verbinden"}):null,
       g.verbunden?h("button",{class:"btn quiet",onclick:ggTrennen,text:"Trennen"}):null)),
-    g.verbunden&&!g.fehler?setRow("Google-Berechtigungen","Jede Stufe fragt Google einzeln an. Gmail lesen hilft, wenn der Konnektor den Kopf einer Mail nicht liefert; Kalender und Dateien nutzen die nächsten Funktionen.",
-      ui.cluster(...GG_STUFEN.map(([k,l])=>g.stufen?.[k]?h("span",{class:"stpill ok",text:"✓ "+l}):h("button",{class:"btn quiet",disabled:!!g.laeuft,onclick:()=>ggVerbinden(k),text:"+ "+l})))):null]; }
+    g.verbunden&&!g.fehler?(()=>{ const fehlt=GG_STUFEN.filter(([k])=>!g.stufen?.[k]);   /* ENT-22: eine Anmeldung für alle Rechte, keine Einzel-Knöpfe */
+      return setRow("Google-Berechtigungen",fehlt.length?"Noch nicht erteilt: "+fehlt.map(x=>x[1]).join(", ")+". Ein Klick fragt alle fehlenden Rechte in einer Anmeldung ab.":"Laniakea nutzt deinen Google-Login nur zum Senden. Gelesen wird über den Gmail-Konnektor von Claude.",
+        ui.cluster(...GG_STUFEN.filter(([k])=>g.stufen?.[k]).map(([,l])=>ui.badge("✓ "+l,"ok")),
+          fehlt.length?ui.btn("Alle Rechte erteilen","primary",{disabled:!!g.laeuft,onclick:()=>ggVerbinden("alle")}):null)); })():null]; }
 function renderSettings(){
   const TABS_=PRIVAT?SET_TABS_PRIVAT:SET_TABS;   /* Privat: wie Business, ohne Benachrichtigungen, Freigaben, Regeln, Daten (SET-PRV-01) */
   const tab=TABS_.some(x=>x[0]===S.setTab)?S.setTab:TABS_[0][0];
@@ -5417,13 +5526,13 @@ function renderSettings(){
       h("h3",{text:"Senden"}),h("div",{class:"setsec"},
       setRow("Slack-Antworten","Slack-App: sendet als du, ohne „Gesendet mit @Claude“. Konnektor: mit Zusatz. Entwurf: du sendest in Slack selbst mit Enter.",
         seg([["app","Slack-App"],["direkt","Konnektor (mit Zusatz)"],["entwurf","Als Entwurf"]],slackModus(),v=>{ if(S.ro) return; saveRegel({slack_senden:v},{app:"Slack: über deine Slack-App.",direkt:"Slack: über den Konnektor.",entwurf:"Slack: als Entwurf ablegen."}[v]).then(()=>{ if(v==="app") slAppPruefen(true); renderSettings(); }); })),
-      slackModus()==="app"?setRow("Slack-App",slAppText(),h("button",{class:"btn quiet",onclick:()=>slAppPruefen(true),text:"Prüfen"})):null,
-      ...(ggSection()||[])),
+      setRow("Anmeldungen","Google-Login und Slack-App findest du unter Verbindungen › Laniakea selbst.",ui.btn("Öffnen","quiet",{onclick:()=>{ S.setTab="verbindungen"; renderSettings(); }}))),
       h("h3",{text:"App"}),h("div",{class:"setsec"},
       PRIVAT?null:setRow("iPhone-App (Laniakea)",mbText(),h("button",{class:"btn quiet",onclick:()=>mbTakt(true),text:"Prüfen"})),
       setRow("Als App installieren",HOST_LOKAL?"Eigenes Fenster und Dock-Symbol mit Zähler, als Chrome-App (Chrome-Menü → Streamen, speichern und teilen → Seite als App installieren).":"Eigenes Fenster und Dock-Symbol mit Zähler in der Claude-Desktop-App.",S.desk?.install==="available"?h("button",{class:"btn",onclick:()=>desktop.install.request().then(()=>initDesktop()).catch(()=>{}),text:"Installieren"}):stPill(S.desk?.install||"nur-app")),
       setRow("Tastaturkürzel","j/k wechseln · Enter öffnen · e erledigt · w wartet · r Wiedervorlage · u Update · / suchen · c Claude · a Antworten",null)));
     out.push(...updSection());
+    if(typeof extSection==="function") out.push(...extSection());
   }
   if(tab==="benachrichtigungen"){
     const ns=S.desk?.notif||"nur-app";
@@ -5437,11 +5546,7 @@ function renderSettings(){
   if(tab==="verbindungen"&&PRIVAT) out.push(...chSection("verbindungen"));
   else if(tab==="verbindungen"){
     const pm=S.permMap||{};
-    out.push(...qsSection(),...bestandSection(),h("h3",{text:"Verbindungen der Inbox"}),h("div",{class:"setsec"},CONNS.map(([name,lg,desc,key])=>{
-      const st=key==="mcp:host:inbox-werkbank"?(S.ccState||"aus"):(pm[key]||"unavailable");
-      return h("div",{class:"setrow"},h("div",{class:"conn"},logo(lg,26),h("div",null,h("div",{class:"t",text:name}),h("div",{class:"d",text:desc}))),
-        ui.cluster(stPill(st),key==="mcp:host:inbox-werkbank"&&st!=="ok"?h("button",{class:"btn quiet",onclick:ccPing,text:"Prüfen"}):null)); })),
-      h("p",{class:"note",text:"Konnektoren verwaltest du in Claude unter Einstellungen → Konnektoren. Lokale Server (Goldfish, Claude Code) laufen nur in der Claude-Desktop-App; nach Änderungen an der Brücke die App neu starten."}));
+    out.push(...eigeneSection(),...konSection(),...qsSection(),...clEinstSection());   /* QUE-15: eigene Anmeldungen · Claude-Konnektoren · Läufe */
   }
   if(tab==="freigaben"){
     const pm=S.permMap||{}, keys=Object.keys(pm).sort();
@@ -5468,6 +5573,7 @@ function renderSettings(){
   }
   fill(b,...out);
   if(tab==="regeln") renderRules();
+  if(tab==="verbindungen"&&!PRIVAT){ if(!S.slApp) slAppPruefen(false); if(!S.google) ggPruefen(false); }
   if(tab==="allgemein"&&!PRIVAT){ renderLauf(); if(slackModus()==="app"&&!S.slApp) slAppPruefen(false); if(!S.google) ggPruefen(false); if(!PRIVAT&&!S.mb.info) mbTakt(true); }
 }
 /* ---------------- Bestand des Nutzers (Einstellungen → Verbindungen) ----------------
@@ -5481,34 +5587,63 @@ async function bestandLaden(neu){
   catch(e){ S.bestand={fehler:mcpText(e,CC)||String(e?.message||e)}; }
   S.bestandLaedt=false; if(S.view==="settings"&&S.setTab==="verbindungen") renderSettings(); }
 const BST_STATUS={connected:["ok","Verbunden"],"needs-auth":["warm","In Claude anmelden"],pending:["","Verbindet …"],failed:["hot","Fehler"],disabled:["","Aus"]};
-function bestandSection(){
+/* QUE-15 (09.12., Stefan: „wir müssen unterscheiden aus verbinden die in claude sind und wo wir verbunden sind … funktionen zum hinzufügen und entfernen“):
+   Einstellungen → Verbindungen hat drei Teile ohne Doppel: Laniakea selbst (eigene Anmeldungen) · Konnektoren aus Claude (je Konnektor An/Aus für Laniakea,
+   Hinzufügen und ganz Entfernen nur in Claude) · Quellen der Inbox-Läufe. Pflicht-Konnektoren und Privates sind nicht schaltbar. */
+const KON_URL="https://claude.ai/settings/connectors";
+const konLink=(t,v)=>h("a",{class:"btn"+(v?" "+v:""),href:KON_URL,target:"_blank",rel:"noopener",text:t});
+function eigeneSection(){
   if(PRIVAT) return [];
-  const b=S.bestand;
-  if(!b){ bestandLaden(false); return [h("h3",{text:"Was du in Claude schon hast"}),h("div",{class:"setsec"},setRow("Bestand","Wird gelesen …",null))]; }
-  if(b.fehler) return [h("h3",{text:"Was du in Claude schon hast"}),h("div",{class:"setsec"},setRow("Bestand","Nicht lesbar: "+b.fehler,ui.btn("Erneut","quiet",{onclick:()=>{ S.bestand=null; renderSettings(); }})))];
-  const k=b.konnektoren||[], verb=k.filter(x=>x.status==="connected"), rest=k.filter(x=>x.status!=="connected");
-  const fehlt=new Set(b.fehlt_in_seite||[]);
-  const zeile=x=>{ const st=BST_STATUS[x.status]||["",x.status];
-    const wo=!x.seite?"nur in Claude-Code-Läufen":fehlt.has(x.anzeige)?"fehlt noch in der Inbox":x.status!=="connected"?"":b.seite_bekannt?"Inbox + Claude Code":"Claude Code";
-    return setRow(x.anzeige,[x.werkzeuge?.length?x.werkzeuge.length+" Werkzeuge":"",wo].filter(Boolean).join(" · "),ui.cluster(ui.badge(st[1],st[0]))); };
-  const m=b.memory||{}, zahl=n=>Number(n||0).toLocaleString("de-DE");
-  const am=b.am?new Date(b.am).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
-  return [
-    h("h3",{text:"Was du in Claude schon hast"}),
+  const cc=S.ccState||"aus";
+  return [h("h3",{text:"Laniakea selbst"}),
     h("div",{class:"setsec"},
-      setRow("Konnektoren",verb.length+" verbunden"+(!b.seite_bekannt?". Welche davon die Inbox nutzen darf, ist noch nicht abgeglichen":fehlt.size?", davon "+fehlt.size+" noch nicht in der Inbox":", alle in der Inbox")+(am?" · Stand "+am:""),
-        ui.cluster(fehlt.size||!b.seite_bekannt?ui.btn("In die Inbox übernehmen","primary",{disabled:S.ro,title:"Setzt die Fähigkeiten der Inbox neu und veröffentlicht sie neu. Danach Seite neu laden.",onclick:faehigkeitenAbgleichen}):null,
+      setRow("Claude Code (lokale Brücke)","Aufträge, Inbox-Läufe und Dateien auf diesem Mac.",ui.cluster(stPill(cc),cc!=="ok"?ui.btn("Prüfen","quiet",{onclick:ccPing}):null)),
+      ...(ggSection()||[]),
+      setRow("Slack-App",slAppText(),ui.cluster(ui.btn("Prüfen","quiet",{onclick:()=>slAppPruefen(true)})))),
+    ui.note("Diese Anmeldungen hält Laniakea selbst, unabhängig von Claude. Die Schlüssel liegen im Schlüsselbund dieses Macs.")]; }
+function konSection(){
+  if(PRIVAT) return [];
+  const kopf=h("h3",{text:"Konnektoren aus Claude"}), b=S.bestand;
+  if(!b){ bestandLaden(false); return [kopf,h("div",{class:"setsec"},setRow("Konnektoren","Werden gelesen …",null))]; }
+  if(b.fehler) return [kopf,h("div",{class:"setsec"},setRow("Konnektoren","Nicht lesbar: "+b.fehler,ui.btn("Erneut","quiet",{onclick:()=>{ S.bestand=null; renderSettings(); }})))];
+  const aus=new Set(b.aus||[]), pfl=new Set(b.pflicht||[]), inS=new Set(b.in_seite||[]), fehlt=new Set(b.fehlt_in_seite||[]);
+  const priv=x=>(b.privat||[]).includes(x.name), eig=x=>(b.eigene||[]).includes(x.name);
+  const k=(b.konnektoren||[]).filter(x=>!eig(x)), verb=k.filter(x=>x.status==="connected"), rest=k.filter(x=>x.status!=="connected");
+  const nutzbar=verb.filter(x=>x.seite&&!priv(x)), an=nutzbar.filter(x=>!aus.has(x.seite));
+  const zeile=x=>{ const st=BST_STATUS[x.status]||["",x.status]; let wo="", ctl=null;
+    if(priv(x)){ wo="nur im Profil Privat, nie in Business"; ctl=ui.badge("Privat",""); }
+    else if(!x.seite){ wo="Plugin: nur in Claude-Code-Läufen"; }
+    else if(x.status!=="connected"){ ctl=ui.cluster(ui.badge(st[1],st[0]),konLink("In Claude anmelden","quiet")); }
+    else if(pfl.has(x.seite)){ wo="die Inbox liest darüber, immer an"; ctl=ui.badge("Pflicht","ok"); }
+    else { const ein=!aus.has(x.seite);
+      wo=!ein?"in Laniakea aus, nur noch in Claude":fehlt.has(x.anzeige)||!inS.has(x.seite)?"in Laniakea an, kommt mit „Übernehmen“":"in Laniakea an";
+      ctl=ui.seg([["an","An"],["aus","Aus"]],ein?"an":"aus",v=>konSchalten(x.seite,v==="an"),"In Laniakea nutzen"); }
+    return setRow(x.anzeige,[x.werkzeuge?.length?x.werkzeuge.length+(x.werkzeuge.length===1?" Werkzeug":" Werkzeuge"):"",wo].filter(Boolean).join(" · "),ctl); };
+  const am=b.am?new Date(b.am).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+  return [kopf,
+    h("div",{class:"setsec"},
+      setRow("In Claude verbunden",verb.length+" Konnektoren, "+an.length+" davon in Laniakea an"+(fehlt.size?", "+fehlt.size+" noch nicht übernommen":"")+(am?" · Stand "+am:""),
+        ui.cluster(konLink("Konnektor hinzufügen","accent"),
+          fehlt.size||!b.seite_bekannt?ui.btn("Übernehmen","primary",{disabled:S.ro,title:"Setzt die Fähigkeiten der Inbox neu und veröffentlicht sie neu. Danach Seite neu laden.",onclick:faehigkeitenAbgleichen}):null,
           ui.btn("Neu einlesen","quiet",{onclick:()=>bestandLaden(true)}))),
       ...verb.map(zeile),
-      rest.length?ui.details(rest.length+" weitere (nicht verbunden)",false,...rest.map(zeile)):null),
-    h("h3",{text:"Einstellungen aus Claude"}),
+      rest.length?ui.details(rest.length+" weitere in Claude, nicht angemeldet",false,...rest.map(zeile)):null),
+    ui.note("Hinzufügen und ganz entfernen geht nur in Claude (Einstellungen → Konnektoren). Hier legst du fest, ob Laniakea einen verbundenen Konnektor nutzt. Nach dem Umschalten wird die Inbox neu veröffentlicht (1–2 Min.), danach Seite neu laden.")]; }
+async function konSchalten(seite,ein){
+  if(S.ro) return; const b=S.bestand||{}, aus=new Set(b.aus||[]); ein?aus.delete(seite):aus.add(seite);
+  try{ await ccBg("faehigkeiten_abgleichen",{konnektoren_aus:[...aus]}); b.aus=[...aus]; renderSettings();
+    toast("„"+seite+"“ ist in Laniakea "+(ein?"an":"aus")+". Die Inbox wird neu veröffentlicht (1–2 Min.), danach Seite neu laden."); }
+  catch(e){ toast(mcpText(e,CC)||String(e?.message||e),true); } }
+function clEinstSection(){
+  if(PRIVAT||!S.bestand||S.bestand.fehler) return [];
+  const b=S.bestand, m=b.memory||{}, zahl=n=>Number(n||0).toLocaleString("de-DE");
+  return [h("h3",{text:"Einstellungen aus Claude"}),
     h("div",{class:"setsec"},
       setRow("Modell",(b.modell||"–")+(b.claude_code?" · Claude Code "+b.claude_code:""),null),
       setRow("Memory",zahl(m.memory_dateien)+" Einträge in "+zahl(m.memory_ordner)+" Projekten"+(m.claude_md_global?" · globale CLAUDE.md":"")+". Claude Code nutzt sie in jedem Lauf.",ui.badge(m.in_laeufen?"in Läufen an":"aus",m.in_laeufen?"ok":"")),
       setRow("Skills",zahl((b.skills||[]).length)+" Skills, "+zahl((b.plugins||[]).length)+" Plugins. Laufen in Claude-Code-Aufträgen; das lokale Modell gibt solche Aufgaben an Claude Code ab.",null),
       (b.skills||[]).length?ui.details("Skills anzeigen",false,ui.pre((b.skills||[]).join("\n"))):null,
-      (b.plugins||[]).length?ui.details("Plugins anzeigen",false,ui.pre((b.plugins||[]).map(p=>p.name+(p.version?" "+p.version:"")).join("\n"))):null),
-  ]; }
+      (b.plugins||[]).length?ui.details("Plugins anzeigen",false,ui.pre((b.plugins||[]).map(p=>p.name+(p.version?" "+p.version:"")).join("\n"))):null)]; }
 async function faehigkeitenAbgleichen(){
   try{ const r=await ccBg("faehigkeiten_abgleichen",{});
     toast(r?.gestartet===false&&r?.laeuft?"Ein Update läuft schon – danach neu laden.":"Inbox wird mit allen Konnektoren neu veröffentlicht (1–2 Min.). Danach Seite neu laden.");
@@ -6517,6 +6652,7 @@ function obGoogle(){
     g.verbunden?obZeile("Mit Google angemeldet","erledigt",g.email||""):
     !g.client?h("div",{class:"ui-err",text:"Der Google-Login ist in diesem Paket nicht eingerichtet. Du kannst ohne ihn weitermachen; Mails laufen dann über Claude."}):
     (g.laeuft||OB.warte.google)?obZeile("Warte auf die Anmeldung bei Google","aktiv","Melde dich im neuen Chrome-Tab an und komm dann hierher zurück."):
+    g.client?ui.note(GG_UNGEPRUEFT):null,
     fehlerText?h("div",{class:"ui-err",text:fehlerText}):null,
     obAktionen(
       g.verbunden?ui.btn("Weiter","primary",{onclick:()=>obWeiter(1)}):
@@ -6524,7 +6660,7 @@ function obGoogle(){
       (!g.verbunden&&(!g.client||fehlerText))?ui.btn("Ohne Google weiter","quiet",{onclick:()=>obWeiter(1)}):null));
 }
 async function obGoogleLos(){
-  try{ const r=await obRuf("google_verbinden",{stufe:"basis",nicht_oeffnen:true});
+  try{ const r=await obRuf("google_verbinden",{stufe:"alle",nicht_oeffnen:true});
     if(r?.url) linkOeffnen(r.url); if(r?.ok===false){ OB.fehler=r.fehler==="client"?"Google-Login ist nicht eingerichtet.":"Google-Login konnte nicht starten."; }
     OB.warte.google=true; }
   catch(e){ OB.fehler="Google-Login konnte nicht starten: "+(e?.message||e); }
